@@ -1,30 +1,35 @@
-criterion,scope,test,oracle,verification,limit
-AC-01.1,frontend,AC-01.1 empty registration fields stop submission,Input Pack v0.1,pass,validation helper only
-AC-01.2,API and frontend,AC-01.2 valid registration creates one account; AC-01.2 matching registration fields may proceed,Input Pack v0.1,pass,no browser flow
-AC-01.3,API,AC-01.3 duplicate email is rejected,Input Pack v0.1,pass,
-AC-01.4,frontend,AC-01.4 mismatched confirmation stops submission,Input Pack v0.1,pass,validation helper only
-AC-02.1,API,AC-02.1 correct password signs in,Input Pack v0.1,pass,
-AC-02.3,API,AC-02.3 wrong password is rejected,Input Pack v0.1,partial,error UI not tested
-AC-03.1,API and browser,BR-01 public catalog lists current games; AC-03 catalog storage error is not mistaken for an empty catalog and retry succeeds,Input Pack v0.1,pass,real API with fake Firebase; browser error and retry verified
-AC-04.1,frontend,AC-04.1 search narrows the catalog without case sensitivity,Input Pack v0.1,pass,pure filter only
-AC-04.2,frontend,AC-04.2 unmatched query returns an empty result,Input Pack v0.1,partial,empty state rendering not tested
-AC-04.3,frontend,AC-04.3 clearing query keeps the active genre,Input Pack v0.1,pass,pure filter only
-AC-04.4,frontend,AC-04.4 search and genre filters intersect,Input Pack v0.1,pass,pure filter only
-AC-05.2,API,AC-05 details identify the selected product; AC-05 product name with apostrophe survives update and read,Input Pack v0.1,partial,detail UI not tested
-AC-06.2,frontend,AC-06 changing quantity updates total in cents; AC-06 removing last item yields zero total,Input Pack v0.1,partial,cart UI not tested
-AC-06.3,function and browser,AC-06.3 empty cart disables checkout,Input Pack v0.1,pass,cart helper connected to active widget; browser empty-cart button disabled
-AC-07.1,API and browser,AC-07 empty order is rejected without persistence; AC-07 unsupported currency is rejected without creating a bill; AC-07 atomic order writes every item with the server EUR total,Input Pack v0.1,pass,UAH rejection added by manual contributor after frozen T1; demo adapter only
-AC-07.3,API and browser,AC-07.3 declined demo payment keeps earlier purchases but not the new game,Input Pack v0.1,pass,demo adapter; Stripe Test Mode remains unverified
-AC-07.4,API and browser,AC-07.4 repeated demo completion has one payment and one license per copy,Input Pack v0.1,partial,API concurrency verified; browser double-click under delay remains to verify
-AC-07.5,API and browser,AC-07.5 cancelled demo intent does not grant a game,Input Pack v0.1,pass,cart preservation verified in browser; demo adapter only
-AC-08.2,API and browser,AC-08 Paid order unlocks the purchased game for its owner; AC-08 Completed order unlocks the purchased game for its owner; AC-07 demo EUR payment uses the bill amount and unlocks only the owner library,Input Pack v0.1,pass,live Stripe not verified
-AC-08.3,API,T0-05 an account without purchases has an empty library,Input Pack v0.1,partial,empty state UI not tested
-BR-01,security,BR-01 order belongs to token owner; buyer cannot read another buyer bill by ID; buyer cannot read another user by ID,Input Pack v0.1,pass,selected endpoints
-BR-02,security,BR-02 buyer cannot update a product; BR-02 buyer cannot delete product file,Input Pack v0.1,pass,selected endpoints
-BR-04,security,BR-04 buyer cannot forge Paid status through PUT; BR-04 buyer cannot delete order history,Input Pack v0.1,pass,selected endpoints
-NFR-atomicity,API,AC-07 unknown product is rejected without partial bill,LR3 adapted card,pass,validation failure leaves 0 Bill and 0 BillItem; storage failure checked in the second NFR row
-NFR-input-integrity,API,NFR invalid product price leaves old product unchanged; AC-05 product name with apostrophe survives update and read,LR3 adapted card,pass,selected values only
-NFR-atomicity,API,NFR-03 failed atomic Firebase write leaves no bill or bill items; NFR-03 failed demo delivery patch leaves bill pending and can retry once,LR3 adapted card,pass,fake Firebase failure injection; production Firebase not exercised
-BR-01-license,API,security a buyer sees only license keys from their own paid bill items,docs/requirements.md BR-01,pass,two buyers of same product in isolated API stand
-AC-07-price,function and API and browser,AC-07 fractional EUR price and two copies total exactly 39.98; AC-07 demo EUR payment uses the bill amount and unlocks only the owner library,docs/requirements.md BR-06,pass,server amount is authority; demo adapter not Stripe Test Mode
-AC-08-keyboard,browser,library product card Tab focus and Enter opens license modal,UX Screen Contracts,partial,selected card route only; full keyboard journey and contrast remain open
+"criterion","scope","test","oracle","verification","limit","version"
+"AC-01.1","frontend","AC-01.1 empty registration fields stop submission","Input Pack v0.1","pass","validation helper only","f8d8b23"
+"AC-01.2","API and browser","AC-01.2 valid registration creates one account; AC-01.2 matching registration fields may proceed","Input Pack v0.1","pass","registration UI observed; other field variants covered by API/function","f8d8b23"
+"AC-01.3","API","AC-01.3 duplicate email is rejected","Input Pack v0.1","pass","","f8d8b23"
+"AC-01.4","frontend","AC-01.4 mismatched confirmation stops submission","Input Pack v0.1","pass","validation helper only","f8d8b23"
+"AC-02.1","API","AC-02.1 correct password signs in","Input Pack v0.1","pass","","f8d8b23"
+"AC-02.3","API","AC-02.3 wrong password is rejected","Input Pack v0.1","partial","error UI not tested","f8d8b23"
+"AC-03.1","API and browser","BR-01 public catalog lists current games; AC-03 catalog storage error is not mistaken for an empty catalog and retry succeeds","Input Pack v0.1","pass","real API with fake Firebase; browser error and retry verified","f8d8b23"
+"AC-04.1","frontend","AC-04.1 search narrows the catalog without case sensitivity","Input Pack v0.1","pass","pure filter only","f8d8b23"
+"AC-04.2","frontend","AC-04.2 unmatched query returns an empty result","Input Pack v0.1","partial","empty state rendering not tested","f8d8b23"
+"AC-04.3","function and browser","AC-04.3 clearing query keeps the active genre","Input Pack v0.1","pass","Adventure remains active after clearing query","f8d8b23"
+"AC-04.4","function and browser","AC-04.4 search and genre filters intersect","Input Pack v0.1","pass","Adventure and moon intersect to one card","f8d8b23"
+"AC-05.2","API","AC-05 details identify the selected product; AC-05 product name with apostrophe survives update and read","Input Pack v0.1","partial","detail UI not tested","f8d8b23"
+"AC-06.2","function and browser","AC-06 changing quantity updates total in cents; AC-06 removing last item yields zero total","Input Pack v0.1","pass","browser increment 19.99 to 39.98; removal covered by function","f8d8b23"
+"AC-06.3","function and browser","AC-06.3 empty cart disables checkout","Input Pack v0.1","pass","cart helper connected to active widget; browser empty-cart button disabled","f8d8b23"
+"AC-07.1","API and browser","AC-07 empty order is rejected without persistence; AC-07 unsupported currency is rejected without creating a bill; AC-07 atomic order writes every item with the server EUR total","Input Pack v0.1","pass","UAH rejection added by manual contributor after frozen T1; demo adapter only","f8d8b23"
+"AC-07.3","API and browser","AC-07.3 declined demo payment keeps earlier purchases but not the new game","Input Pack v0.1","pass","demo adapter; Stripe Test Mode remains unverified","f8d8b23"
+"AC-07.4","API and browser","AC-07.4 repeated demo completion has one payment and one license per copy","Input Pack v0.1","pass","API concurrency and browser double click under delay; Demo","f8d8b23"
+"AC-07.5","API and browser","AC-07.5 cancelled demo intent does not grant a game","Input Pack v0.1","pass","cart preservation verified in browser; demo adapter only","f8d8b23"
+"AC-08.2","API and browser","AC-08 Paid order unlocks the purchased game for its owner; AC-08 Completed order unlocks the purchased game for its owner; AC-07 demo EUR payment uses the bill amount and unlocks only the owner library","Input Pack v0.1","pass","live Stripe not verified","f8d8b23"
+"AC-08.3","API and browser","T0-05 an account without purchases has an empty library","Input Pack v0.1","pass","new account empty library seen in browser","f8d8b23"
+"BR-01","security","BR-01 order belongs to token owner; buyer cannot read another buyer bill by ID; buyer cannot read another user by ID","Input Pack v0.1","pass","selected endpoints","f8d8b23"
+"BR-02","security","BR-02 buyer cannot update a product; BR-02 buyer cannot delete product file","Input Pack v0.1","pass","selected endpoints","f8d8b23"
+"BR-04","security","BR-04 buyer cannot forge Paid status through PUT; BR-04 buyer cannot delete order history","Input Pack v0.1","pass","selected endpoints","f8d8b23"
+"NFR-atomicity","API","AC-07 unknown product is rejected without partial bill","LR3 adapted card","pass","validation failure leaves 0 Bill and 0 BillItem; storage failure checked in the second NFR row","f8d8b23"
+"NFR-input-integrity","API","NFR invalid product price leaves old product unchanged; AC-05 product name with apostrophe survives update and read","LR3 adapted card","pass","selected values only","f8d8b23"
+"NFR-atomicity","API","NFR-03 failed atomic Firebase write leaves no bill or bill items; NFR-03 failed demo delivery patch leaves bill pending and can retry once","LR3 adapted card","pass","fake Firebase failure injection; production Firebase not exercised","f8d8b23"
+"BR-01-license","API","security a buyer sees only license keys from their own paid bill items","docs/requirements.md BR-01","pass","two buyers of same product in isolated API stand","f8d8b23"
+"AC-07-price","function and API and browser","AC-07 fractional EUR price and two copies total exactly 39.98; AC-07 demo EUR payment uses the bill amount and unlocks only the owner library","docs/requirements.md BR-06","pass","server amount is authority; demo adapter not Stripe Test Mode","f8d8b23"
+"AC-08-keyboard","browser","library product card Tab focus and Enter opens license modal","UX Screen Contracts","pass","registration to Demo payment and library; focus trap/return on Cart Payment Library","f8d8b23"
+"AC-03.2","browser","delayed catalog shows Loading games status before cards","Input Pack v0.1","pass","local API and fake Firebase with 5 s delay","f8d8b23"
+"AC-03.3","browser","catalog storage failure shows distinct error with Try again","Input Pack v0.1","pass","injected fake Firebase HTTP 500","f8d8b23"
+"AC-03.4","API and browser","retry after failure restores current four cards and removes error","Input Pack v0.1","pass","local fake Firebase; changed Moon price visible after retry","f8d8b23"
+"AC-07-Stripe","API Stripe stub","confirmed charge receipt then failed PATCH and parallel replay yields one payment and exact licenses","docs/requirements.md BR-06","partial","stubbed provider; live Stripe Test Mode and multi-instance race open","f8d8b23"
+"NFR-01-contrast","browser","sampled focused registration cart bill bonus and library colors meet 4.5 to 1","LR3 accessibility criterion","partial","representative pairs only; full theme/page audit open","f8d8b23"

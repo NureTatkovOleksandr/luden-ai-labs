@@ -100,3 +100,21 @@ SHA-256 кожного зміненого файла коду, тесту, до�
 ### Перевірка відтворення
 
 Код і тести T2 зафіксовано комітом `8280c6a85a7085521ae9a033ffb3daddca953654`, побудованим на коміті Антона `cddfd05cd24a28cbe2b7c1c8c4da36993327e580`. З нього створено локальну чисту копію `git clone --local --no-hardlinks`; у ній за [протоколом відтворення](../reports/lr3/t2-clean-copy.md) успішні `dotnet restore`, повний backend build (0 помилок, 70 попереджень), `npm ci`, frontend build, **51/51 API** і **17/17 frontend** тестів. Час чистого API прогону 16,493 с, frontend 0,177 с; це незалежний контроль відтворення, а таблиця вище містить вимірювання початкового T2 прогону. Чисту копію не додаємо до Git.
+
+## T3 — виконання follow-up після `lab03-remediated`
+
+Вихідний T2 (`d3c118e`, тег `lab03-remediated`) і матриця R0/T0/T1/M1–M3 залишені історичними. Код і тести T3: `f8d8b23`. Власні рішення з перевіреними джерелами, впливом і доказом — [D-13–D-17](lr3-agent-decisions.md). Рядки критеріїв з рівнем перевірки та версією — [traceability](traceability-lr3.csv).
+
+### Поведінка і результати
+
+- Одна одинична ціна у цілих євроцентах обчислюється до множення на кількість. `19,994 × 2 = 39,98 EUR = 3998` центів; дві позиції `19,994 × 2 + 2,505 = 42,49 EUR = 4249` центів. Створення/редагування зберігає дві цифри, старий Product повертається округленим, старий Bill із дробовим центом відхиляється до платежу. Корзина, Bill, Demo і Stripe stub звіряють одну суму; зміна ціни до підтвердження потребує явного прийняття серверної суми.
+- Stripe gateway відділено від локальної видачі. Після provider `succeeded` зберігається попередній PaymentOrder; Paid Bill, завершений PaymentOrder, ліцензії, продажі й бонус пишуться одним Firebase multi-path PATCH. Fake Firebase 500 лишає pending receipt; два паралельні повтори дають один PaymentOrder і точне число ключів. Перевірено через Development Stripe stub; зовнішній Stripe Test Mode не виконано через відсутність тестових ключів.
+- API [52/52](../reports/lr3/t3-api.log), Stripe stub [7/7](../reports/lr3/t3-stripe-stub.log), frontend [19/19](../reports/lr3/t3-frontend.log). Backend [Rebuild: 0 errors, 70 warnings](../reports/lr3/t3-backend-build.log); [ESLint: 0](../reports/lr3/t3-frontend-lint.log); [TypeScript/Vite build: PASS](../reports/lr3/t3-frontend-build.log). Перевірки API використовують реальний ASP.NET процес і локальну fake Firebase. На керованому sandbox localhost-запити потребували запуску тестів із доступом до loopback; невдалий ізольований запуск не є поведінковим падінням коду.
+- [Браузерний протокол T3](../reports/lr3/t3-browser-protocol.md): реєстрація, жанр+пошук, очищення пошуку, Cart→Demo оплата→Paid Bill/два ключі, double-click, error/Retry, затриманий loading status, три dialog з Tab/Escape та поверненням фокусу. Виміряні окремі пари контрасту 4,98–12,63:1; повного аудиту кольорів немає.
+- [Аудит залежностей T3](../reports/lr3/t3-dependencies.md): npm 3→0 відомих advisory, NuGet OpenMcdf 2→0 для поточних джерел. Scoped overrides для tar/glob та OpenMcdf 3.1.4, без вимкнення lint правил. Збережено звіти до/після.
+
+SHA-256 коду, тестів, документів і логів T3 — у [маніфесті](../reports/lr3/t3-file-hashes.csv); він не включає сам себе. Остаточний Git-коміт із доказами фіксує й цей маніфест.
+
+### Відкриті межі
+
+Реальний Stripe Test Mode, зовнішній webhook/reconciliation і міжпроцесна одночасна видача не перевірені; `SemaphoreSlim` серіалізує лише один API процес. Для старих Stripe PaymentOrder без `BillId` потрібна окрема міграція/звірка. Після останнього уточнення UI не повторено окремо фокус `Accept new total`→Pay. Повний контраст усіх станів, Android APK після major transitive overrides, реальне завантаження файлу після OpenMcdf major update та live Firebase лишаються відкритими. `lab02-implemented`, командний Skill v1 і первинний історичний AI-відповідь не знайдені серед наявних Git-артефактів; їх не відновлювали заднім числом. Незалежний review іншого учасника на T3 не підтверджено підписом або комітом, тому не позначено виконаним. Т2 follow-up документ є джерелом завдань, не доказом незалежної перевірки.

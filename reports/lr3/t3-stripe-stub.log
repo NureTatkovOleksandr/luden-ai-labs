@@ -1,0 +1,15 @@
+✔ EUR unit cents are shared by legacy product, multi-item bill and Stripe boundary (1115.577ms)
+✔ admin edit canonicalizes a fractional input price before new orders (248.1557ms)
+✔ admin create canonicalizes fractional product price (223.3809ms)
+✔ confirmed Stripe-stub payment survives failed delivery and concurrent retry (250.4382ms)
+✔ Stripe-stub refuses changed bill amount before delivery (224.5226ms)
+✔ Stripe-stub refuses changed bill items after intent creation (216.1535ms)
+✔ Stripe-stub decline and cancel do not add games or disturb earlier paid bill (257.0936ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4694.9331

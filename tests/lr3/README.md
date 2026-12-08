@@ -16,7 +16,7 @@ npm run lint
 Pop-Location
 ```
 
-Збірка створює `Luden-Back-End-main/LudenWebAPI/bin/Debug/net9.0/LudenWebAPI.dll`, який запускає `tests/lr3/harness.mjs`. `-m:1` усуває нестійкий збій паралельної збірки на перевіреному Windows стенді. `npm run lint` може завершитися з помилками; залишок задокументовано у звіті.
+Збірка створює `Luden-Back-End-main/LudenWebAPI/bin/Debug/net9.0/LudenWebAPI.dll`, який запускає `tests/lr3/harness.mjs`. `-m:1` усуває нестійкий збій паралельної збірки на перевіреному Windows стенді. На T3 `npm run lint` проходить з кодом 0; повний backend rebuild має 70 попереджень без помилок.
 
 ## Набори
 
@@ -27,9 +27,16 @@ node --test tests/lr3/api-t0.test.mjs
 node --test tests/lr3/api-t0.test.mjs tests/lr3/api-t1.test.mjs tests/lr3/api-remediation.test.mjs
 # Frontend функції:
 node --experimental-strip-types --test tests/lr3/frontend-*.test.mjs
+
+# T3 шлях Stripe через локальний provider stub (лише Development):
+$env:LR3_PAYMENT_MODE = 'StripeStub'
+node --test tests/lr3/api-stripe-stub.test.mjs
+Remove-Item Env:LR3_PAYMENT_MODE
 ```
 
 `api-t0.test.mjs` не змінювався; оракули 401 для профілю та порожньої бібліотеки нового користувача включені повністю. Кейс Антона для UAH → 400 не входить до історичної матриці на `deb962a`.
+
+T3 зафіксовано на `f8d8b23`: основний API 52/52, Stripe stub 7/7, frontend 19/19. Stub не списує коштів і не замінює зовнішній Stripe Test Mode. На обмеженому Codex sandbox інтеграційні процеси потребують доступу до loopback; без нього API може слухати порт, але harness не отримає відповіді.
 
 ## Покриття
 

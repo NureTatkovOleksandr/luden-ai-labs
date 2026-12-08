@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from '@shared/store/hooks';
 import { setCurrency } from '@features/Currency/model/currencySlice';
 import { COUNTRIES } from '@shared/const/countries';
 import { canCheckout, getCartTotal, getUnitPrice } from '@shared/lib/cartPricing';
+import { useModalFocus } from '@shared/lib/useModalFocus';
 
 interface CartProps {
     isOpen: boolean;
@@ -37,6 +38,7 @@ export const Cart = ({
     const selectedCountry = useAppSelector(state => state.currency.selectedCountry);
     const [showCountryDropdown, setShowCountryDropdown] = useState(false);
     const [showPaymentModal, setShowPaymentModal] = useState(false);
+    const focus = useModalFocus(isOpen, onClose);
 
     const t = translations[language];
     const cart = t.cart;
@@ -68,11 +70,11 @@ export const Cart = ({
             />
 
             {/* Cart popup */}
-            <div className={`${styles.cartPopup} ${isDarkMode ? styles.dark : ''}`}>
+            <div ref={focus.dialogRef} role="dialog" aria-modal="true" aria-labelledby="cart-dialog-title" onKeyDown={showPaymentModal ? undefined : focus.onKeyDown} className={`${styles.cartPopup} ${isDarkMode ? styles.dark : ''}`}>
                 {/* Header */}
                 <div className={styles.header}>
-                    <h2>{cart.shoppingCart}</h2>
-                    <button className={styles.continueBtn} onClick={onClose}>
+                    <h2 id="cart-dialog-title">{cart.shoppingCart}</h2>
+                    <button ref={focus.closeRef} className={styles.continueBtn} onClick={onClose}>
                         {cart.continueShopping}
                     </button>
                 </div>

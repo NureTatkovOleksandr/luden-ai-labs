@@ -9,6 +9,7 @@ import { useRegisterMutation, useLoginMutation } from '@features/auth';
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
 import { useTranslation } from '@shared/lib';
 import { useTheme } from '@app/providers';
+import { apiErrorMessage, apiErrorStatus, responseToken } from '@shared/lib/apiResult';
 
 export const RegistrationPage = () => {
     const navigate = useNavigate();
@@ -48,8 +49,8 @@ export const RegistrationPage = () => {
         }
     };
 
-    const handleFailedLogin = (error: any) => {
-        const errorMessage = error.message || t('registration.unknownError');
+    const handleFailedLogin = (error: unknown) => {
+        const errorMessage = apiErrorMessage(error, t('registration.unknownError'));
         setMessage(t('registration.loginFailed').replace('{error}', errorMessage));
     };
 
@@ -79,8 +80,8 @@ export const RegistrationPage = () => {
                 setMessage(t('registration.couldNotLogin'));
                 setTimeout(() => navigate('/'), 2000);
             }
-        } catch (regError: any) {
-            if (regError.data?.message?.includes('EmailBusy') || regError.status === 400) {
+        } catch (regError: unknown) {
+            if (apiErrorMessage(regError, '').includes('EmailBusy') || apiErrorStatus(regError) === 400) {
                 setMessage(t('registration.emailRegistered'));
                 try {
                     const loginResult = await login({ email, password }).unwrap();
@@ -109,7 +110,7 @@ export const RegistrationPage = () => {
             const registrationResult = await register({ googleJwtToken: response.credential }).unwrap();
             
             // Обрабатываем разные варианты структуры ответа
-            const registerToken = registrationResult?.token || (registrationResult as any)?.data?.token;
+            const registerToken = responseToken(registrationResult);
             
             if (registerToken) {
                 handleSuccessfulLogin(registerToken);
@@ -119,19 +120,19 @@ export const RegistrationPage = () => {
             // Если регистрация не вернула токен, пытаемся залогиниться
             setMessage(t('registration.registrationComplete'));
             const loginResult = await login({ googleJwtToken: response.credential }).unwrap();
-            const loginToken = loginResult?.token || (loginResult as any)?.data?.token;
+            const loginToken = responseToken(loginResult);
             
             if (loginToken) {
                 handleSuccessfulLogin(loginToken);
             } else {
                 handleFailedLogin(new Error('Could not log in after registration.'));
             }
-        } catch (regError: any) {
-            if (regError.data?.message?.includes('EmailBusy') || regError.status === 400) {
+        } catch (regError: unknown) {
+            if (apiErrorMessage(regError, '').includes('EmailBusy') || apiErrorStatus(regError) === 400) {
                 setMessage(t('registration.accountExists'));
                 try {
                     const loginResult = await login({ googleJwtToken: response.credential }).unwrap();
-                    const loginToken = loginResult?.token || (loginResult as any)?.data?.token;
+                    const loginToken = responseToken(loginResult);
                     
                     if (loginToken) {
                         handleSuccessfulLogin(loginToken);

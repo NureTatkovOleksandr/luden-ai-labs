@@ -8,6 +8,7 @@ import { useLoginMutation, useRegisterMutation } from '@features/auth';
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
 import { useTranslation } from '@shared/lib';
 import { useTheme } from '@app/providers';
+import { apiErrorMessage, apiErrorStatus, responseToken } from '@shared/lib/apiResult';
 
 export const LoginPage = () => {
     const navigate = useNavigate();
@@ -51,8 +52,8 @@ export const LoginPage = () => {
         }
     };
 
-    const handleFailedLogin = (error: any) => {
-        const errorMessage = error.response?.data?.message || error.message || t('login.loginError').split('{error}')[0];
+    const handleFailedLogin = (error: unknown) => {
+        const errorMessage = apiErrorMessage(error, t('login.loginError').split('{error}')[0]);
         setMessage(t('login.loginError').replace('{error}', errorMessage));
     };
 
@@ -72,7 +73,7 @@ export const LoginPage = () => {
             } else {
                 handleFailedLogin(new Error('Server did not return a token.'));
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             handleFailedLogin(error);
         }
     };
@@ -91,7 +92,7 @@ export const LoginPage = () => {
             const loginResult = await login({ googleJwtToken: googleToken }).unwrap();
             
             // Обрабатываем разные варианты структуры ответа
-            const token = loginResult?.token || (loginResult as any)?.data?.token;
+            const token = responseToken(loginResult);
             
             if (token) {
                 handleSuccessfulLogin(token);
@@ -101,14 +102,14 @@ export const LoginPage = () => {
                 console.warn('Login successful but no token found:', loginResult);
                 handleFailedLogin(new Error('Server did not return a token.'));
             }
-        } catch (loginError: any) {
-            if (loginError.data?.message?.includes('UnregisteredGoogle') || loginError.status === 404 || loginError.status === 401) {
+        } catch (loginError: unknown) {
+            if (apiErrorMessage(loginError, '').includes('UnregisteredGoogle') || apiErrorStatus(loginError) === 404 || apiErrorStatus(loginError) === 401) {
                 setMessage(t('login.accountNotFound'));
                 try {
                     const registerResult = await register({ googleJwtToken: googleToken }).unwrap();
                     
                     // Проверяем, вернул ли регистрация токен
-                    const registerToken = registerResult?.token || (registerResult as any)?.data?.token;
+                    const registerToken = responseToken(registerResult);
                     if (registerToken) {
                         handleSuccessfulLogin(registerToken);
                         return;
@@ -117,7 +118,7 @@ export const LoginPage = () => {
                     // Если регистрация не вернула токен, пытаемся залогиниться
                     setMessage(t('login.accountCreated'));
                     const postRegisterLoginResult = await login({ googleJwtToken: googleToken }).unwrap();
-                    const postLoginToken = postRegisterLoginResult?.token || (postRegisterLoginResult as any)?.data?.token;
+                    const postLoginToken = responseToken(postRegisterLoginResult);
                     if (postLoginToken) {
                         handleSuccessfulLogin(postLoginToken);
                     } else {

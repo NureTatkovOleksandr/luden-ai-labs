@@ -2,7 +2,7 @@ import type { Bonus } from '../../models';
 import styles from './styles.module.css';
 import { useState, useEffect } from 'react';
 import { MdPercent, MdMonetizationOn, MdAccessTime } from 'react-icons/md';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { useTranslation } from '../../hooks/useTranslation'; // ← ДОДАНО
 
 interface BonusCardProps {

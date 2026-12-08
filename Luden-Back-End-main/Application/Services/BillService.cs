@@ -4,6 +4,7 @@ using Application.DTOs.BillDTOs;
 using Application.DTOs.ProductDTOs;
 using Entities.Enums;
 using Entities.Models;
+using Application.Pricing;
 
 namespace Application.Services
 {
@@ -43,7 +44,9 @@ namespace Application.Services
                 resolved.Add((product, item.Quantity));
             }
 
-            var totalAmount = resolved.Sum(item => item.Product.Price * item.Quantity);
+            // Round each unit once; the same integer cents drive Bill, Demo and Stripe.
+            var totalCents = resolved.Sum(item => checked(EuroMoney.ToCents(item.Product.Price) * item.Quantity));
+            var totalAmount = EuroMoney.FromCents(totalCents);
 
             var bill = new Bill
             {
@@ -63,7 +66,7 @@ namespace Application.Services
                 {
                     ProductId = product.Id,
                     Quantity = quantity,
-                    PriceAtPurchase = product.Price,
+                    PriceAtPurchase = EuroMoney.FromCents(EuroMoney.ToCents(product.Price)),
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
                     Bill = bill,
@@ -143,7 +146,7 @@ namespace Application.Services
                         Id = bi.Product.Id,
                         Name = bi.Product.Name,
                         Description = bi.Product.Description,
-                        Price = bi.Product.Price,
+                        Price = EuroMoney.FromCents(EuroMoney.ToCents(bi.Product.Price)),
                         Stock = bi.Product.Stock,
                         RegionId = (int?)bi.Product.RegionId,
                         Region = bi.Product.Region,

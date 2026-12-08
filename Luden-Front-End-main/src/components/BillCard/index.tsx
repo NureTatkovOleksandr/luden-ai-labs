@@ -1,6 +1,6 @@
 import type { Bill } from '../../models/Bill';
 import styles from './styles.module.css';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { useTranslation } from '../../hooks/useTranslation'; // ← ДОДАНО
 
 interface BillCardProps {

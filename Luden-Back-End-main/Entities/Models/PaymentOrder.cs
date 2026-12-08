@@ -14,6 +14,7 @@ namespace Entities.Models
         public int TokensAmount { get; set; }
         public DateTime DeliveredAt { get; set; }
         public ulong UserId { get; set; }
+        public ulong BillId { get; set; }
         public DateTime? UpdatedAt { get; set; }
 
         // Навигационное свойство (игнорируется при сериализации для избежания циклических ссылок)

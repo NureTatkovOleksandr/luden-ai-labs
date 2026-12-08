@@ -4,6 +4,7 @@ using Application.Abstractions.Interfaces.Repository;
 using Application.Abstractions.Interfaces.Services;
 using Entities.Enums;
 using Entities.Models;
+using Application.Pricing;
 using Infrastructure.FirebaseDatabase;
 
 namespace LudenWebAPI.Payments;
@@ -78,6 +79,9 @@ public sealed class DemoPaymentService(
                 throw new InvalidOperationException("Bill is not payable.");
             var purchasedItems = (await billItems.GetAllAsync()).Where(item => item.BillId == bill.Id).ToList();
             if (purchasedItems.Count == 0) throw new InvalidOperationException("Bill has no items.");
+            if (purchasedItems.Any(item => item.Quantity <= 0) ||
+                purchasedItems.Sum(item => checked(EuroMoney.ToCents(item.PriceAtPurchase) * item.Quantity)) != EuroMoney.ExactBillCents(bill.TotalAmount))
+                throw new InvalidOperationException("Bill items do not match the payable amount.");
 
             var delay = Math.Clamp(configuration.GetValue<int>("Payment:DemoDelayMs"), 0, 5000);
             if (delay > 0) await Task.Delay(delay);
@@ -88,7 +92,7 @@ public sealed class DemoPaymentService(
                 ProviderTransactionId = paymentIntentId,
                 Provider = "Demo",
                 Success = true,
-                AmountInMinorUnits = decimal.Round(bill.TotalAmount * 100, 0, MidpointRounding.AwayFromZero),
+                AmountInMinorUnits = EuroMoney.ExactBillCents(bill.TotalAmount),
                 Currency = bill.Currency,
                 CreatedAt = now,
                 DeliveredAt = now,

@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { useAppSelector, useAppDispatch } from '@shared/store/hooks';
-import { toggleTheme } from '@features/Theme/model/themeSlice';
+import { useAppSelector } from '@shared/store/hooks';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const isDarkMode = useAppSelector((state) => state.theme.isDarkMode);
@@ -16,15 +15,4 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     }, [isDarkMode]);
 
     return <>{children}</>;
-};
-
-export const useTheme = () => {
-    const dispatch = useAppDispatch();
-    const isDarkMode = useAppSelector((state) => state.theme.isDarkMode);
-
-    const toggleDarkMode = () => {
-        dispatch(toggleTheme());
-    };
-
-    return { isDarkMode, toggleDarkMode };
 };

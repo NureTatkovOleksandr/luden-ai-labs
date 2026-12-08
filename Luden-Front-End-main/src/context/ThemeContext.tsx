@@ -1,13 +1,7 @@
 // src/context/ThemeContext.tsx
-import { createContext, useContext, useState, useEffect} from 'react';
+import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-
-interface ThemeContextType {
-    isDarkMode: boolean;
-    toggleDarkMode: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+import { ThemeContext } from './themeState';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -36,12 +30,4 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
             {children}
         </ThemeContext.Provider>
     );
-};
-
-export const useTheme = () => {
-    const context = useContext(ThemeContext);
-    if (!context) {
-        throw new Error('useTheme must be used within ThemeProvider');
-    }
-    return context;
 };

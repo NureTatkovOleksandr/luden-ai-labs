@@ -185,8 +185,8 @@ export const ProfilePage = () => {
                 const formData = new FormData();
                 formData.append('Avatar', file);
                 const result = await updateUser(formData).unwrap();
-                if (result && (result as any).avatarUrl) {
-                    const newUrl = `${(result as any).avatarUrl}?t=${Date.now()}`;
+                if (result?.avatarUrl) {
+                    const newUrl = `${result.avatarUrl}?t=${Date.now()}`;
                     setUser(prev => prev ? { ...prev, avatar: newUrl } : null);
                     refetchProfile();
                     alert(t('profile.avatarUploaded'));

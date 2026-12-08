@@ -3,7 +3,7 @@ import { MdDelete, MdKeyboardArrowDown } from 'react-icons/md';
 import type { CartItem as CartItemType } from '@shared/types';
 import { translations } from '@shared/lib/i18n';
 import { getGamePlaceholder } from '@shared/lib/image-placeholder';
-import { getUnitPrice } from '@shared/lib/cartPricing';
+import { getUnitPrice, priceInCents } from '@shared/lib/cartPricing';
 import styles from './styles.module.css';
 
 interface CartItemProps {
@@ -76,7 +76,7 @@ export const CartItemComponent = ({
                         </button>
                     </div>
                     <span className={styles.itemPrice}>
-                        {`${getUnitPrice(item.game).toFixed(2)} ${currencySymbol}`}
+                        {`${(priceInCents(getUnitPrice(item.game)) / 100).toFixed(2)} ${currencySymbol}`}
                     </span>
                 </div>
             </div>

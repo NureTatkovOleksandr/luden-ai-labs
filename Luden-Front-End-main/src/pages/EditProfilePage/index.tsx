@@ -6,6 +6,7 @@ import { getTextColor } from '@shared/lib/color-utils';
 import { useGetUserProfileQuery, useUpdateUserMutation } from '@entities/User';
 import styles from './styles.module.css';
 import { useTheme } from '@app/providers';
+import { apiErrorMessage } from '@shared/lib/apiResult';
 
 interface User {
     username: string;
@@ -58,8 +59,8 @@ export const EditProfilePage = () => {
             await updateUser(formData).unwrap();
             alert('Profile updated successfully');
             navigate('/profile');
-        } catch (error: any) {
-            alert('Error: ' + (error.data?.message || error.message || 'Failed to update profile'));
+        } catch (error: unknown) {
+            alert('Error: ' + apiErrorMessage(error, 'Failed to update profile'));
         } finally {
             setSaving(false);
         }

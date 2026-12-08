@@ -2,7 +2,7 @@
 import type { Game } from '../../models';
 import styles from './styles.module.css';
 import { MdStar } from 'react-icons/md';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { useTranslation } from '../../hooks/useTranslation';
 
 interface FavoriteGameCardProps {

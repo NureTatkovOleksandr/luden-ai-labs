@@ -93,7 +93,7 @@ export async function start() {
       Firebase__SecretToken: 'test-only',
       SeedDemoProducts: 'false',
       UseLocalFileStorage: 'true',
-      Payment__Mode: 'Demo',
+      Payment__Mode: process.env.LR3_PAYMENT_MODE || 'Demo',
       Payment__DemoDelayMs: '200',
     },
     windowsHide: true,
@@ -143,10 +143,11 @@ export function setBillStatus(id, status) {
 }
 
 export async function api(path, { method = 'GET', token, body } = {}) {
+  const isForm = body instanceof FormData;
   const response = await fetch(`${apiBase}/api${path}`, {
     method,
-    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
-    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : {}) },
+    ...(body !== undefined ? { body: isForm ? body : JSON.stringify(body) } : {}),
   });
   const text = await response.text();
   let data;

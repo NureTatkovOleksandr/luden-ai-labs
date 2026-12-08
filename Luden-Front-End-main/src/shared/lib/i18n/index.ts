@@ -15,11 +15,11 @@ export function getTranslation(
   path: string
 ): string {
   const keys = path.split('.');
-  let value: any = translations[lang];
+  let value: unknown = translations[lang];
 
   for (const key of keys) {
     if (value && typeof value === 'object') {
-      value = value[key];
+      value = (value as Record<string, unknown>)[key];
     } else {
       return path; // Return path if translation not found
     }

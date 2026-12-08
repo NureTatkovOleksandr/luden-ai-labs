@@ -12,6 +12,12 @@ interface ProductModalProps {
     onDelete?: () => Promise<void>;
 }
 
+const AVAILABLE_CATEGORIES = [
+    'Open World', 'RPG', 'Action', 'Shooter', 'Indie', 'Strategy', 'Horror', 'Racing',
+    'Adventure', 'Simulation', 'Sports', 'Puzzle', 'Fighting', 'Arcade', 'Platformer',
+    'MMO', 'FPS', 'Battle Royale'
+];
+
 export const ProductModal = ({ isOpen, onClose, product, onSave, onDelete }: ProductModalProps) => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
@@ -26,12 +32,6 @@ export const ProductModal = ({ isOpen, onClose, product, onSave, onDelete }: Pro
     const [releaseDate, setReleaseDate] = useState('');
     const [coverFile, setCoverFile] = useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
-    const availableCategories = [
-        'Open World', 'RPG', 'Action', 'Shooter', 'Indie', 'Strategy', 'Horror', 'Racing',
-        'Adventure', 'Simulation', 'Sports', 'Puzzle', 'Fighting', 'Arcade', 'Platformer',
-        'MMO', 'FPS', 'Battle Royale'
-    ];
 
     useEffect(() => {
         if (product) {
@@ -54,7 +54,7 @@ export const ProductModal = ({ isOpen, onClose, product, onSave, onDelete }: Pro
             setDiscountPercentage('');
             setDeveloper('');
             setPublisher('');
-            setCategory(availableCategories[0]);
+            setCategory(AVAILABLE_CATEGORIES[0]);
             setReleaseDate('');
             setCoverFile(null);
             setPreviewUrl(null);
@@ -190,7 +190,7 @@ export const ProductModal = ({ isOpen, onClose, product, onSave, onDelete }: Pro
                                 className={styles.selectInput}
                             >
                                 <option value="">Select Category</option>
-                                {availableCategories.map(cat => (
+                                {AVAILABLE_CATEGORIES.map(cat => (
                                     <option key={cat} value={cat}>
                                         {t(`genres.${getCategoryKey(cat)}`) || cat}
                                     </option>

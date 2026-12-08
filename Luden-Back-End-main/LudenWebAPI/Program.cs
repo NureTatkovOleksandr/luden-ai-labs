@@ -20,6 +20,7 @@ using Stripe;
 using LudenWebAPI.Security;
 using LudenWebAPI.Payments;
 using System.Text;
+using System.Globalization;
 using Product = Entities.Models.Product;
 using ProductService = Application.Services.ProductService;
 
@@ -29,6 +30,9 @@ public class Program
 {
     public static void Main(string[] args)
     {
+        // Multipart product prices use the same dot-decimal format as the JSON API.
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
         var builder = WebApplication.CreateBuilder(args);
 
         Config config = new();
@@ -42,11 +46,12 @@ public class Program
         }
         var paymentMode = builder.Configuration["Payment:Mode"] ?? "Stripe";
         var demoPayment = string.Equals(paymentMode, "Demo", StringComparison.OrdinalIgnoreCase);
-        if (demoPayment && !builder.Environment.IsDevelopment())
-            throw new InvalidOperationException("Demo payments are available only in Development.");
-        if (!demoPayment && !string.Equals(paymentMode, "Stripe", StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Payment:Mode must be Stripe or Demo.");
-        if (!demoPayment)
+        var stripeStub = string.Equals(paymentMode, "StripeStub", StringComparison.OrdinalIgnoreCase);
+        if ((demoPayment || stripeStub) && !builder.Environment.IsDevelopment())
+            throw new InvalidOperationException("Test payment modes are available only in Development.");
+        if (!demoPayment && !stripeStub && !string.Equals(paymentMode, "Stripe", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Payment:Mode must be Stripe, Demo or StripeStub.");
+        if (!demoPayment && !stripeStub)
             StripeConfiguration.ApiKey = config.StripeOptions?.Secret;
         builder.Services.AddSingleton(config);
 
@@ -129,6 +134,11 @@ public class Program
         else
         {
             builder.Services.AddScoped<IStripeService, StripeService>();
+            builder.Services.AddScoped<IConfirmedPaymentDelivery, ConfirmedPaymentDelivery>();
+            if (stripeStub)
+                builder.Services.AddSingleton<IStripePaymentGateway, StripeStubGateway>();
+            else
+                builder.Services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
         }
         builder.Services.AddScoped<IPasswordHasher, IdentityPasswordHasher>();
         builder.Services.AddScoped<IProductService, ProductService>();

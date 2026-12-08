@@ -129,21 +129,21 @@ export const StorePage = () => {
             // POST: [FromForm] CreateProductDto - works with FormData
             // PUT: [FromBody] UpdateProductDto - expects JSON
             
-            let body: any = formData;
-            let headers: HeadersInit = {
+            let body: BodyInit = formData;
+            const headers: Record<string, string> = {
                 'Authorization': `Bearer ${token}`
             };
 
             if (editingProduct) {
                 // Convert FormData to JSON for PUT
-                const jsonObject: any = {};
+                const jsonObject: Record<string, string | number> = {};
                 formData.forEach((value, key) => {
                     if (key === 'cover') return; // Skip file for JSON
                     // Convert types
                     if (key === 'price' || key === 'stock' || key === 'regionId' || key === 'discountPercentage') {
                         jsonObject[key] = Number(value);
                     } else {
-                        jsonObject[key] = value;
+                        jsonObject[key] = String(value);
                     }
                 });
                 body = JSON.stringify(jsonObject);
@@ -644,6 +644,7 @@ export const StorePage = () => {
                 {isLoadingProducts ? (
                     <div className={styles.noGames}>
                         <Loader size="large" />
+                        <p role="status">{language === 'uk' ? 'Завантаження ігор...' : 'Loading games...'}</p>
                     </div>
                 ) : productsError ? (
                     <div className={styles.noGames} role="alert">

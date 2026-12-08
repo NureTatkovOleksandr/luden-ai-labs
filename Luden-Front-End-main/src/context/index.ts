@@ -1,2 +1,4 @@
-export { ThemeProvider, useTheme } from './ThemeContext';
-export { LanguageProvider, useLanguageContext } from './LanguageContext';
+export { ThemeProvider } from './ThemeContext';
+export { useTheme } from './useTheme';
+export { LanguageProvider } from './LanguageContext';
+export { useLanguageContext } from './useLanguageContext';

@@ -11,23 +11,21 @@ class BaseService {
         return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
     }
 
-    async request<T = any>(endpoint: string, options: RequestInit = {}): Promise<T | null> {
+    async request<T = unknown>(endpoint: string, options: RequestInit = {}): Promise<T | null> {
         const endpointLower = endpoint.toLowerCase();
         const skipAuth = BaseService.noAuth.some(p => endpointLower.includes(p.toLowerCase()));
 
-        const headers: HeadersInit = {
-            ...(options.headers || {})
-        };
+        const headers = new Headers(options.headers);
 
         // Добавляем Content-Type только если не FormData
         if (!(options.body instanceof FormData)) {
-            (headers as any)['Content-Type'] = 'application/json';
+            headers.set('Content-Type', 'application/json');
         }
 
         if (!skipAuth) {
             const token = this.getToken();
             if (!token) throw new Error('Необхідна авторизація');
-            (headers as any).Authorization = `Bearer ${token}`;
+            headers.set('Authorization', `Bearer ${token}`);
         }
 
         const res = await fetch(`${API_BASE_URL}${endpoint}`, { ...options, headers });
@@ -41,7 +39,7 @@ class BaseService {
         const ct = res.headers.get('content-type');
         if (ct && ct.includes('application/json')) {
             const txt = await res.text();
-            return txt ? JSON.parse(txt) : null;
+            return txt ? JSON.parse(txt) as T : null;
         }
         return null;
     }

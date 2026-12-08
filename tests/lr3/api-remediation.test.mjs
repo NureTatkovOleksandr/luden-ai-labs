@@ -58,6 +58,17 @@ test('AC-07 atomic order writes every item with the server EUR total', async () 
   assert.deepEqual(values('billitems').map(item => item.PriceAtPurchase).sort((a, b) => a - b), [2.5, 19.99]);
 });
 
+test('AC-07 legacy fractional product price is rounded once per unit in Demo', async () => {
+  seedProduct({ price: 19.994 });
+  const { token } = await buyer();
+  const bill = await createBill(token, 1, 2);
+  assert.equal(bill.totalAmount, 39.98);
+  assert.equal(values('billitems')[0].PriceAtPurchase, 19.99);
+  const intent = await createIntent(token, bill.id);
+  assert.equal((await completeIntent(token, intent)).status, 200);
+  assert.equal(values('paymentorders')[0].AmountInMinorUnits, 3998);
+});
+
 test('security new password hashes use a random salt and verify', async () => {
   const first = await register('first@example.test');
   const second = await register('second@example.test');

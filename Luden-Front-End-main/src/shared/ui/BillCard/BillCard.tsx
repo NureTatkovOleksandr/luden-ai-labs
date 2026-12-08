@@ -20,11 +20,11 @@ export const BillCard = ({ bill, onDelete }: BillCardProps) => {
         const isError = status === 'Cancelled' || status === 'Refunded';
         const isProcessing = status === 'Processing';
 
-        if (isSuccess) return { border: '#4caf50', bg: '#4caf50' };
-        if (isWarning) return { border: '#ff9800', bg: '#ff9800' };
-        if (isError) return { border: '#f44336', bg: '#f44336' };
-        if (isProcessing) return { border: '#2196f3', bg: '#2196f3' };
-        return { border: '#9e9e9e', bg: '#9e9e9e' };
+        if (isSuccess) return { border: '#2e7d32', bg: '#2e7d32' };
+        if (isWarning) return { border: '#8a4b00', bg: '#8a4b00' };
+        if (isError) return { border: '#b3261e', bg: '#b3261e' };
+        if (isProcessing) return { border: '#0b5ea8', bg: '#0b5ea8' };
+        return { border: '#555', bg: '#555' };
     };
 
     const colors = getStatusColors();
@@ -64,12 +64,12 @@ export const BillCard = ({ bill, onDelete }: BillCardProps) => {
                 {translatedStatus.toUpperCase()} {/* ← ПЕРЕКЛАД */}
             </div>
 
-            <div className={styles.date} style={{ color: isDarkMode ? '#aaa' : '#999' }}>
+            <div className={styles.date} style={{ color: isDarkMode ? '#bbb' : '#666' }}>
                 {formatDate(bill.createdAt)}
             </div>
 
             {bill.updatedAt && (bill.status === 'Cancelled' || bill.status === 'Refunded') && (
-                <div className={styles.date} style={{ color: isDarkMode ? '#aaa' : '#999' }}>
+                <div className={styles.date} style={{ color: isDarkMode ? '#bbb' : '#666' }}>
                     {formatDate(bill.updatedAt)}
                 </div>
             )}

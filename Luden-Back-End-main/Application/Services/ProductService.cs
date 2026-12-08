@@ -2,6 +2,7 @@ using Application.Abstractions.Interfaces.Repository;
 using Application.Abstractions.Interfaces.Services;
 using Application.DTOs.ProductDTOs;
 using Entities.Models;
+using Application.Pricing;
 
 namespace Application.Services
 {
@@ -46,7 +47,7 @@ namespace Application.Services
             {
                 Name = dto.Name,
                 Description = dto.Description,
-                Price = dto.Price,
+                Price = EuroMoney.FromCents(EuroMoney.ToCents(dto.Price)),
                 Stock = dto.Stock,
                 RegionId = dto.RegionId,
                 DiscountPercentage = dto.DiscountPercentage,
@@ -99,7 +100,7 @@ namespace Application.Services
 
             if (dto.Price.HasValue)
             {
-                product.Price = dto.Price.Value;
+                product.Price = EuroMoney.FromCents(EuroMoney.ToCents(dto.Price.Value));
             }
 
             if (dto.Stock.HasValue)
@@ -191,7 +192,7 @@ namespace Application.Services
                 Id = product.Id,
                 Name = product.Name,
                 Description = product.Description,
-                Price = product.Price,
+                Price = EuroMoney.FromCents(EuroMoney.ToCents(product.Price)),
                 Stock = product.Stock,
                 RegionId = (int?)product.RegionId,
                 DiscountPercentage = product.DiscountPercentage,

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getUnitPrice, getCartTotal, canCheckout } from '../../Luden-Front-End-main/src/shared/lib/cartPricing.ts';
+import { getUnitPrice, getCartTotal, canCheckout, priceInCents } from '../../Luden-Front-End-main/src/shared/lib/cartPricing.ts';
 import { COUNTRIES } from '../../Luden-Front-End-main/src/shared/const/countries.ts';
 
 test('AC-06 catalog numeric price is used for cart arithmetic', () => {
@@ -46,4 +46,18 @@ test('AC-06 invalid or zero product price disables checkout', () => {
 
 test('AC-06 quantity over 100 disables checkout', () => {
   assert.equal(canCheckout([{ game: { priceValue: 19.99 }, quantity: 101 }]), false);
+});
+
+test('AC-07 legacy fractional unit prices match server cents before checkout', () => {
+  const items = [{ game: { priceValue: 19.994 }, quantity: 2 }];
+  assert.equal(priceInCents(19.994), 1999);
+  assert.equal(getCartTotal(items), 39.98);
+  assert.equal(canCheckout(items), true);
+});
+
+test('AC-07 multi-item cart uses per-unit half-away-from-zero cents', () => {
+  assert.equal(getCartTotal([
+    { game: { priceValue: 19.994 }, quantity: 2 },
+    { game: { priceValue: 2.505 }, quantity: 1 },
+  ]), 42.49);
 });

@@ -119,9 +119,8 @@ export const rtkBaseQuery: BaseQueryFn<
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-      const { body: _, ...fetchOptions } = rest;
       const response = await fetch(fullUrl, {
-        ...fetchOptions,
+        ...rest,
         method,
         headers: finalHeaders,
         signal: controller.signal,
@@ -173,7 +172,7 @@ export const rtkBaseQuery: BaseQueryFn<
       }
 
       // Обработка JSON ответов
-      let raw: any;
+      let raw: unknown;
       try {
         raw = await response.json();
       } catch {
@@ -192,7 +191,7 @@ export const rtkBaseQuery: BaseQueryFn<
 
       // Если ответ не соответствует стандартной структуре API (например, просто { token: "..." }),
       // обрабатываем его как успешный ответ с данными
-      if (!('success' in raw) && response.ok) {
+      if ((!raw || typeof raw !== 'object' || !('success' in raw)) && response.ok) {
         // Прямой ответ от сервера без обертки API
         return {
           data: raw,

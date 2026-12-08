@@ -65,16 +65,16 @@
     border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
-    color: #FFD60A;
+    color: #6b5300;
 }
 
 .bonusInfoIcon {
     font-size: 24px;
-    color: #FFD60A;
+    color: #6b5300;
 }
 
 .bonusInfoText {
-    color: #FFD60A;
+    color: #6b5300;
     white-space: nowrap;
 }
 

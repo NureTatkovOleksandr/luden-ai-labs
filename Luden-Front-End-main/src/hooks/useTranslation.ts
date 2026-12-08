@@ -1,4 +1,4 @@
-import { useLanguageContext } from '../context/LanguageContext';
+import { useLanguageContext } from '../context/useLanguageContext';
 import { translations } from '@shared/lib/i18n';
 
 /**
@@ -21,12 +21,12 @@ export function useTranslation() {
 
   const t = (key: string, params?: Record<string, string | number>): string => {
     const keys = key.split('.');
-    let value: any = translations[language];
+    let value: unknown = translations[language];
 
     // Navigate through nested object
     for (const k of keys) {
       if (value && typeof value === 'object') {
-        value = value[k];
+        value = (value as Record<string, unknown>)[k];
       } else {
         console.warn(`Translation key not found: ${key}`);
         return key; // Return key if translation not found

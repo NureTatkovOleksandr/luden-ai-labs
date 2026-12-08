@@ -5,6 +5,8 @@ import { Elements, CardElement, useStripe, useElements } from '@stripe/react-str
 import PaymentService from '../../services/PaymentService';
 import BillService from '../../services/BillService';
 import { Loader } from '@shared/ui';
+import { priceInCents } from '@shared/lib/cartPricing';
+import { useModalFocus } from '@shared/lib/useModalFocus';
 import styles from './PaymentModal.module.css';
 
 const DEMO_PAYMENT = import.meta.env.VITE_PAYMENT_MODE === 'demo';
@@ -58,8 +60,14 @@ const PaymentForm = ({
     const [billTotal, setBillTotal] = useState<number | null>(null);
     const [billCurrency, setBillCurrency] = useState<string | null>(null);
     const [declined, setDeclined] = useState(false);
+    const [acceptedUpdatedPrice, setAcceptedUpdatedPrice] = useState(false);
     const initializationStarted = useRef(false);
     const submissionStarted = useRef(false);
+    const payButtonRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (acceptedUpdatedPrice) payButtonRef.current?.focus();
+    }, [acceptedUpdatedPrice]);
 
     const t = language === 'uk' ? {
         orderSummary: 'Деталі замовлення',
@@ -74,6 +82,8 @@ const PaymentForm = ({
         paymentDeclined: 'Тестову оплату відхилено. Кошик збережено.',
         decline: 'Відхилити тестову оплату',
         demo: 'Тестова оплата без реального списання',
+        priceChanged: 'Ціна змінилася. Підтвердьте нову суму перед оплатою.',
+        acceptPrice: 'Прийняти нову суму',
     } : {
         orderSummary: 'Order Summary',
         subtotal: 'Subtotal',
@@ -87,7 +97,11 @@ const PaymentForm = ({
         paymentDeclined: 'Demo payment declined. Your cart is unchanged.',
         decline: 'Decline demo payment',
         demo: 'Demo payment; no real charge',
+        priceChanged: 'The price changed. Review and accept the new total before paying.',
+        acceptPrice: 'Accept new total',
     };
+
+    const priceChanged = billTotal !== null && priceInCents(billTotal) !== priceInCents(totalAmount);
 
     useEffect(() => {
         if (initializationStarted.current) return;
@@ -151,7 +165,7 @@ const PaymentForm = ({
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
 
-        if (submissionStarted.current || !clientSecret || (!DEMO_PAYMENT && (!stripe || !elements))) {
+        if (submissionStarted.current || !clientSecret || (priceChanged && !acceptedUpdatedPrice) || (!DEMO_PAYMENT && (!stripe || !elements))) {
             return;
         }
 
@@ -250,6 +264,13 @@ const PaymentForm = ({
                 </div>
             </div>
 
+            {priceChanged && !acceptedUpdatedPrice && (
+                <div className={styles.errorMessage} role="status">
+                    <p>{t.priceChanged} {billTotal!.toFixed(2)} {billCurrency}</p>
+                    <button type="button" onClick={() => setAcceptedUpdatedPrice(true)}>{t.acceptPrice}</button>
+                </div>
+            )}
+
             {!DEMO_PAYMENT && <div className={styles.paymentForm}>
                 <div className={styles.formGroup}>
                     <label>{t.paymentMethod}</label>
@@ -292,9 +313,10 @@ const PaymentForm = ({
                     </button>
                 )}
                 <button
+                    ref={payButtonRef}
                     type="submit"
                     className={styles.payButton}
-                    disabled={processing || declined || (!DEMO_PAYMENT && !stripe)}
+                    disabled={processing || declined || (priceChanged && !acceptedUpdatedPrice) || (!DEMO_PAYMENT && !stripe)}
                 >
                     {processing ? t.processing : `${t.pay} ${billTotal!.toFixed(2)} ${billCurrency}`}
                 </button>
@@ -315,6 +337,7 @@ export const PaymentModal = ({
     language = 'en',
     isDarkMode = false,
 }: PaymentModalProps) => {
+    const focus = useModalFocus(isOpen, onClose);
     const t = language === 'uk' ? {
         payment: 'Оплата',
     } : {
@@ -329,10 +352,10 @@ export const PaymentModal = ({
                 className={`${styles.overlay} ${isDarkMode ? styles.dark : ''}`}
                 onClick={onClose}
             />
-            <div className={`${styles.paymentModal} ${isDarkMode ? styles.dark : ''}`}>
+            <div ref={focus.dialogRef} role="dialog" aria-modal="true" aria-labelledby="payment-dialog-title" onKeyDown={(event) => { event.stopPropagation(); focus.onKeyDown(event); }} className={`${styles.paymentModal} ${isDarkMode ? styles.dark : ''}`}>
                 <div className={styles.header}>
-                    <h2>{t.payment}</h2>
-                    <button className={styles.closeBtn} onClick={onClose}>
+                    <h2 id="payment-dialog-title">{t.payment}</h2>
+                    <button ref={focus.closeRef} className={styles.closeBtn} onClick={onClose} aria-label="Close payment">
                         <MdClose />
                     </button>
                 </div>

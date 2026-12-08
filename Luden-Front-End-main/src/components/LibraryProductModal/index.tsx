@@ -4,6 +4,7 @@ import styles from './styles.module.css';
 import { getGamePlaceholder } from '@shared/lib/image-placeholder';
 import { API_BASE_URL, API_ENDPOINTS } from '@shared/config';
 import { useState } from 'react';
+import { useModalFocus } from '@shared/lib/useModalFocus';
 
 interface LibraryProductModalProps {
     isOpen: boolean;
@@ -14,6 +15,7 @@ interface LibraryProductModalProps {
 
 export const LibraryProductModal = ({ isOpen, onClose, product, isDarkMode = false }: LibraryProductModalProps) => {
     const [imageError, setImageError] = useState(false);
+    const focus = useModalFocus(isOpen, onClose);
     
     if (!isOpen) return null;
 
@@ -74,8 +76,8 @@ export const LibraryProductModal = ({ isOpen, onClose, product, isDarkMode = fal
 
     return (
         <div className={`${styles.modalOverlay} ${isDarkMode ? styles.dark : ''}`} onClick={onClose}>
-            <div className={`${styles.modalContent} ${isDarkMode ? styles.dark : ''}`} onClick={(e) => e.stopPropagation()}>
-                <button className={styles.closeButton} onClick={onClose}>
+            <div ref={focus.dialogRef} role="dialog" aria-modal="true" aria-labelledby="library-product-title" onKeyDown={focus.onKeyDown} className={`${styles.modalContent} ${isDarkMode ? styles.dark : ''}`} onClick={(e) => e.stopPropagation()}>
+                <button ref={focus.closeRef} className={styles.closeButton} onClick={onClose} aria-label="Close game details">
                     <MdClose />
                 </button>
 
@@ -95,7 +97,7 @@ export const LibraryProductModal = ({ isOpen, onClose, product, isDarkMode = fal
                     </div>
 
                     <div className={styles.infoSection}>
-                        <h2 className={styles.productName}>{product.name}</h2>
+                        <h2 id="library-product-title" className={styles.productName}>{product.name}</h2>
                         
                         {product.description && (
                             <p className={styles.description}>{product.description}</p>

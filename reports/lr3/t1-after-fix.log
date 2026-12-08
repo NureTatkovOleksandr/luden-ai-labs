@@ -1,0 +1,30 @@
+✔ AC-01.2 valid registration creates one account (493.4158ms)
+✔ AC-01.3 duplicate email is rejected (12.9339ms)
+✔ AC-02.1 correct password signs in (20.9872ms)
+✔ AC-02.3 wrong password is rejected (4.8154ms)
+✔ BR-01 public catalog lists current games (5.2713ms)
+✔ AC-05 details identify the selected product (4.9089ms)
+✔ BR-02 buyer cannot update a product (37.7693ms)
+✔ BR-02 administrator can update a product (9.6506ms)
+✔ AC-05 product name with apostrophe survives update and read (7.0199ms)
+✔ NFR invalid product price leaves old product unchanged (10.9875ms)
+✔ AC-07 empty order is rejected without persistence (14.6396ms)
+✔ AC-07 missing items are rejected (10.2588ms)
+✔ AC-07 zero quantity is rejected (6.8235ms)
+✔ AC-07 unknown product is rejected without partial bill (6.2837ms)
+✔ BR-01 order belongs to token owner, not supplied userId (22.6622ms)
+✔ AC-07 client cannot create Paid order or library access (10.9332ms)
+✔ AC-07 server computes total and prices from catalog (6.2243ms)
+✔ AC-08 Pending order does not unlock purchased game (7.443ms)
+✔ BR-01 unauthenticated user cannot list bills (2.4246ms)
+✔ BR-01 buyer cannot read another buyer bill by ID (11.0134ms)
+✔ BR-04 buyer cannot forge Paid status through PUT (6.4466ms)
+✔ BR-04 buyer cannot delete order history (6.6929ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2799.6809

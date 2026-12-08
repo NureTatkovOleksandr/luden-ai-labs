@@ -1,0 +1,127 @@
+✔ AC-01.2 valid registration creates one account (515.856ms)
+✔ AC-01.3 duplicate email is rejected (16.4474ms)
+✔ AC-02.1 correct password signs in (23.4466ms)
+✔ AC-02.3 wrong password is rejected (4.5074ms)
+✔ BR-01 public catalog lists current games (5.8301ms)
+✔ AC-05 details identify the selected product (6.008ms)
+✔ BR-02 buyer cannot update a product (42.5035ms)
+✔ BR-02 administrator can update a product (11.5413ms)
+✔ AC-05 product name with apostrophe survives update and read (8.5419ms)
+✔ NFR invalid product price leaves old product unchanged (12.7638ms)
+✔ AC-07 empty order is rejected without persistence (16.3379ms)
+✔ AC-07 missing items are rejected (12.4667ms)
+✔ AC-07 zero quantity is rejected (7.1734ms)
+✔ AC-07 unknown product is rejected without partial bill (7.8635ms)
+✔ BR-01 order belongs to token owner, not supplied userId (22.5365ms)
+✔ AC-07 client cannot create Paid order or library access (13.1284ms)
+✔ AC-07 server computes total and prices from catalog (6.3846ms)
+✔ AC-08 Pending order does not unlock purchased game (8.2289ms)
+✔ BR-01 unauthenticated user cannot list bills (2.6317ms)
+✔ BR-01 buyer cannot read another buyer bill by ID (13.6839ms)
+✔ BR-04 buyer cannot forge Paid status through PUT (8.5516ms)
+✔ BR-04 buyer cannot delete order history (6.3646ms)
+✖ BR-01 buyer cannot list all user accounts (16.473ms)
+✖ BR-01 buyer cannot read another user by ID (10.4258ms)
+✖ BR-01 buyer cannot read another full profile (13.0807ms)
+✖ BR-01 buyer cannot delete another account (15.2673ms)
+✖ BR-02 buyer cannot delete product file (9.5473ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 22
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2946.7574
+
+✖ failing tests:
+
+test at tests\lr3\api-t1.test.mjs:170:1
+✖ BR-01 buyer cannot list all user accounts (16.473ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:172:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:175:1
+✖ BR-01 buyer cannot read another user by ID (10.4258ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:178:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:181:1
+✖ BR-01 buyer cannot read another full profile (13.0807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:184:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:187:1
+✖ BR-01 buyer cannot delete another account (15.2673ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  204 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:190:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 204,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:194:1
+✖ BR-02 buyer cannot delete product file (9.5473ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:196:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

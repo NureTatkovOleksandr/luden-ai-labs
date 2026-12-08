@@ -1,0 +1,14 @@
+diff --git a/luden-ai-labs/Luden-Back-End-main/Application/Services/ProductService.cs b/experiments/lr3-final/M3/Luden-Back-End-main/Application/Services/ProductService.cs
+index f9d1f53..b0ce3fe 100644
+--- a/luden-ai-labs/Luden-Back-End-main/Application/Services/ProductService.cs
++++ b/experiments/lr3-final/M3/Luden-Back-End-main/Application/Services/ProductService.cs
+@@ -89,7 +89,8 @@ namespace Application.Services
+ 
+             if (!string.IsNullOrEmpty(dto.Name))
+             {
+-                product.Name = dto.Name;
++                // LR3 M3: deliberately corrupt an otherwise valid apostrophe in the product name.
++                product.Name = dto.Name.Replace("'", "''");
+             }
+ 
+             if (!string.IsNullOrEmpty(dto.Description))

@@ -1,0 +1,24 @@
+criterion,scope,test,oracle,verification,limit
+AC-01.1,frontend,AC-01.1 empty registration fields stop submission,Input Pack v0.1,pass,validation helper only
+AC-01.2,API and frontend,AC-01.2 valid registration creates one account; AC-01.2 matching registration fields may proceed,Input Pack v0.1,pass,no browser flow
+AC-01.3,API,AC-01.3 duplicate email is rejected,Input Pack v0.1,pass,
+AC-01.4,frontend,AC-01.4 mismatched confirmation stops submission,Input Pack v0.1,pass,validation helper only
+AC-02.1,API,AC-02.1 correct password signs in,Input Pack v0.1,pass,
+AC-02.3,API,AC-02.3 wrong password is rejected,Input Pack v0.1,partial,error UI not tested
+AC-03.1,API,BR-01 public catalog lists current games,Input Pack v0.1,partial,card rendering not tested
+AC-04.1,frontend,AC-04.1 search narrows the catalog without case sensitivity,Input Pack v0.1,pass,pure filter only
+AC-04.2,frontend,AC-04.2 unmatched query returns an empty result,Input Pack v0.1,partial,empty state rendering not tested
+AC-04.3,frontend,AC-04.3 clearing query keeps the active genre,Input Pack v0.1,pass,pure filter only
+AC-04.4,frontend,AC-04.4 search and genre filters intersect,Input Pack v0.1,pass,pure filter only
+AC-05.2,API,AC-05 details identify the selected product; AC-05 product name with apostrophe survives update and read,Input Pack v0.1,partial,detail UI not tested
+AC-06.2,frontend,AC-06 changing quantity updates total in cents; AC-06 removing last item yields zero total,Input Pack v0.1,partial,cart UI not tested
+AC-06.3,frontend,AC-06.3 empty cart disables checkout,Input Pack v0.1,pass,pure helper only
+AC-07.1,API and frontend,AC-07 empty order is rejected without persistence; AC-06.3 empty cart disables checkout,Input Pack v0.1,partial,payment modal flow not tested
+AC-07.3,API,AC-07 client cannot create Paid order or library access,Input Pack v0.1,partial,live payment failure not tested
+AC-08.2,API,AC-08 Paid order unlocks the purchased game for its owner; AC-08 Completed order unlocks the purchased game for its owner,Input Pack v0.1,pass,payment status set by fixture
+AC-08.3,API,T0-05 an account without purchases has an empty library,Input Pack v0.1,partial,empty state UI not tested
+BR-01,security,BR-01 order belongs to token owner; buyer cannot read another buyer bill by ID; buyer cannot read another user by ID,Input Pack v0.1,pass,selected endpoints
+BR-02,security,BR-02 buyer cannot update a product; BR-02 buyer cannot delete product file,Input Pack v0.1,pass,selected endpoints
+BR-04,security,BR-04 buyer cannot forge Paid status through PUT; BR-04 buyer cannot delete order history,Input Pack v0.1,pass,selected endpoints
+NFR-atomicity,API,AC-07 unknown product is rejected without partial bill,LR3 adapted card,pass,nontransactional later writes remain
+NFR-input-integrity,API,NFR invalid product price leaves old product unchanged; AC-05 product name with apostrophe survives update and read,LR3 adapted card,pass,selected values only

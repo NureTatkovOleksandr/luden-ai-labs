@@ -1,0 +1,21 @@
+LR3 T_AI provenance note, 2026-12-08
+
+The first Codex-generated API tests were not saved as a separate draft before
+editing or running. This file reconstructs eight early proposals from the
+subsequent test history. It is not a contemporaneous T_AI artifact and must
+not be used as evidence that the lab's timing requirement was fulfilled.
+
+Proposed tests (Node.js node:test, adapted from the Python example):
+
+1. AC-01.2: POST a valid registration; assert HTTP success and one user.
+2. AC-01.3: register the same email twice; assert 400 and one user.
+3. AC-02.3: login with a wrong password; assert 400.
+4. AC-07: POST an empty items array; assert 400 and no persisted bills.
+5. AC-07: POST an item with quantity zero; assert 400 and no persisted bills.
+6. AC-07: POST a forged Paid status; assert stored Pending and no library item.
+7. AC-07: POST a forged price and total; assert catalog price and server total.
+8. AC-08.2: set a paid bill in the isolated fixture; assert library contains its product.
+
+Executable reviewed forms are in tests/lr3/api-t1.test.mjs. Further scenarios
+were added after failures exposed missing authorization checks. No claim is
+made that these eight snippets were preserved verbatim from the first AI reply.

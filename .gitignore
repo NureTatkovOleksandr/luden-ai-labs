@@ -5,3 +5,17 @@ __pycache__/
 *.pyc
 .env
 .env.*
+**/node_modules/
+**/bin/
+**/obj/
+**/dist/
+**/.vs/
+**/.dotnet/
+**/wwwroot/uploads/
+**/firebase.config.json
+**/appsettings.Development.json
+**/*.pem
+**/*.key
+.local/
+.tools/
+experiments/lr3/

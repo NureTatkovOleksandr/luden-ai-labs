@@ -1,0 +1,21 @@
+✔ AC-04.1 search narrows the catalog without case sensitivity (2.1655ms)
+✔ AC-04.2 unmatched query returns an empty result (0.214ms)
+✔ AC-04.3 clearing query keeps the active genre (0.2651ms)
+✔ AC-04.4 search and genre filters intersect (0.1347ms)
+✔ AC-06 catalog numeric price is used for cart arithmetic (0.6218ms)
+✔ AC-06 decimal text is not truncated (0.1405ms)
+✔ AC-06 changing quantity updates total in cents (0.1196ms)
+✔ AC-06 removing last item yields zero total (0.0859ms)
+✔ AC-06.3 empty cart disables checkout (0.1047ms)
+✔ AC-06 invalid quantity disables checkout (0.1456ms)
+✔ AC-01.1 empty registration fields stop submission (0.6161ms)
+✔ AC-01.4 mismatched confirmation stops submission (0.0956ms)
+✔ AC-01.2 matching registration fields may proceed (0.0795ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.1793

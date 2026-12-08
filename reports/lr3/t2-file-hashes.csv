@@ -1,6 +1,6 @@
 path,sha256
 "docs/ai-log.md",5e43ef1c873d5c27f5e959dd4dc91be64541b3cff3d6b5aa2017ed363f795de7
-"docs/lab-03.md",f254150e1f3f9842ccea5711071fc9ec3c89ecf17ab5670dfc16f136663cfb57
+"docs/lab-03.md",b56f72fad4dc92f39de132b7f29cd7e51d1852df2ffa6b3711b3f6b701a65222
 "docs/lr3-agent-decisions.md",c374ec6c1b5acc3aaf79d514f58d8c2270cf78c4827f5dcb9c90c8b390577e68
 "docs/traceability-lr3.csv",a302eeded1c167a38e844c20e01e6ac279295b368666c73d2f1841951b7a6706
 "Luden-Back-End-main/Application/Abstractions/Interfaces/Repository/IBillRepository.cs",ff06e8a5bfcd9e9b24ffb60c3f74c750c3948e3e6f4321b2f27d9c91422d898a
@@ -46,6 +46,8 @@ path,sha256
 "reports/lr3/t2-api.log",bdbb674368fc920c4d12e3f0d7280e8473a2d186beca67b27a10542fa1b7be32
 "reports/lr3/t2-browser-protocol.md",ad553d16c7c7df90806c4e3de3974df9d46f28c18ea04afd80aec52a1fde526c
 "reports/lr3/t2-build.log",669c158923cced6b4d7eebcfe847e0a478c19da1c7e6fd48fe1582264e89f64d
+"reports/lr3/t2-clean-copy.md",5310e370378366a14de0609f066924e0bc248bd25ec8b7dd33f6fac71478c05e
+"reports/lr3/t2-clean-rebuild.log",09f510fb7f58261ec02e46101163c4f5df5487865f371de8cfcbb0a6ae2ecc26
 "reports/lr3/t2-coverage-api.log",5c6e5fff4c410efd3e8ec020e8fbbb9237df8bf646b41167e6d02848c36377ce
 "reports/lr3/t2-coverage-t0.log",7596ea7dd00be3d65976a56ee05e132d4c790abe4e3d913b03db69c4f2c2141b
 "reports/lr3/t2-frontend-build.log",906ed93d330701a11330b165413b025c741d748035e55e332db5c280227160fe
@@ -57,7 +59,7 @@ path,sha256
 "reports/lr3/t2-on-final-code-t0.cobertura.xml",b63fa7f3a7d5e8a0cc72c3fd44d534135cde2093d42096261a33b1ee01100b30
 "reports/lr3/t2-on-final-code-t0.log",755c67e1cc4ad6c68d827d4ce95b008b254118d145a10ada8b573a50d6d3f785
 "reports/lr3/t2-restore.log",46ca478f34cf7f410aef6bafe58290fa58e7c6313cf4a38da80ee68f63a06982
-"reports/lr3/t2-static-findings.md",22e5f5abdf72686194ea1c6da35066d699b52ac9c36e680a6ff1a456a03c9b85
+"reports/lr3/t2-static-findings.md",34d9e9b5d628dfb55bbd398b2d1c251cb19034a9755a8a7511de53d560da6532
 "tests/lr3/api-remediation.test.mjs",797758026bb0a0674951ac5cdb1b94a6cf0d734d9081ac77fcdc1feeb9b102a1
 "tests/lr3/frontend-pricing.test.mjs",4d373ac77916289c7ad70d0876c9ca9f46f9478a0a8b4464f795b6e37c6914f9
 "tests/lr3/harness.mjs",9640b5210e767a5a8a52e5f852ade546ad85af117e310ca9ef00b1419c36581c

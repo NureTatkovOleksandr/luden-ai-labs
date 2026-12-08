@@ -58,3 +58,5 @@ Frontend production build [успішний](../reports/lr3/frontend-build-final
 ## Відтворення й походження
 
 [Інструкція запуску](../tests/lr3/README.md) містить команди для Windows і матриці. [AI-журнал](ai-log.md) містить рішення щодо тестів і межі авторства; [LR3 traceability](traceability-lr3.csv) пов'язує фактичні кейси з критеріями. Первинний `T_AI` **не був збережений до правок і прогону**, тому [t-ai-draft.txt](../reports/lr3/t-ai-draft.txt) — позначена реконструкція, а не доказ виконання цього пункту вчасно. Не можна приписати окремі тести кожному учаснику команди без журналу їхнього внеску. Фінальний контроль інтеграційної версії: [API T1 33/33](../reports/lr3/final-api-t1.log) і [frontend 13/13](../reports/lr3/final-frontend.log). Після нього ставиться `lab03-verified`.
+
+Після `lab03-verified` додано ручний UI-протокол учасника: [manual-protocol.md](../reports/lr3/manual-protocol.md) і власний T1-кейс `AC-07 unsupported currency is rejected without creating a bill` (UAH→400 без запису рахунку). Це доповнення до замороженого T1, а не заміна матриці M1–M3.

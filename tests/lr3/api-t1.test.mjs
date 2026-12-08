@@ -239,3 +239,18 @@ test('BR-01 public product metadata does not disclose avatar metadata', async ()
   seedFile({ userId: user.Id });
   assert.equal((await api('/File/product/file/44')).status, 404);
 });
+
+// Manual contributor scenario (observed during browser protocol on 08.12.2026):
+// UI default country is Ukraine/UAH, while checkout currently accepts only EUR.
+test('AC-07 unsupported currency is rejected without creating a bill', async () => {
+  seedProduct({ id: 1, price: 24.99 });
+  const { user, token } = await buyer();
+  const response = await api('/Bill', {
+    method: 'POST',
+    token,
+    body: order(user.Id, { currency: 'UAH', totalAmount: 24.99, items: [{ productId: 1, quantity: 1, price: 24.99 }] }),
+  });
+  assert.equal(response.status, 400);
+  assert.equal(count('bills'), 0);
+  assert.equal(count('billitems'), 0);
+});

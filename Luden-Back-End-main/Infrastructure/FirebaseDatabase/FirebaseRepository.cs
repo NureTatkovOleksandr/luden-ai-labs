@@ -73,4 +73,14 @@ public class FirebaseRepository
 
         return result;
     }
+
+    public async Task<FirebaseResult> PatchAsync(string path, object updates, IFirebaseListener listener)
+    {
+        var result = await _firebaseService.PatchAsync(path, updates);
+        if (result.IsSuccess)
+            listener.OnSuccess($"Updated '{path}'");
+        else
+            listener.OnError(result.Message);
+        return result;
+    }
 }

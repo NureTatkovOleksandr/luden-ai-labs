@@ -18,15 +18,7 @@ export const ProductCard = ({ product, onClick, isDarkMode = false }: ProductCar
             return getGamePlaceholder(product.name || 'Product', false);
         }
         
-        console.log('Product data:', {
-            name: product.name,
-            coverUrl: product.coverUrl,
-            filesCount: product.files?.length || 0,
-            files: product.files
-        });
-        
         if (product.coverUrl) {
-            console.log('Using coverUrl:', product.coverUrl);
             return product.coverUrl;
         }
 
@@ -72,10 +64,10 @@ export const ProductCard = ({ product, onClick, isDarkMode = false }: ProductCar
         return getGamePlaceholder(product.name || 'Product', false);
     };
 
-    const priceDisplay = product.price ? `${product.price.toLocaleString()} ₴` : '—';
+    const priceDisplay = Number.isFinite(product.price) ? `${product.price.toFixed(2)} €` : '—';
 
     return (
-        <div className={`${styles.gameCard} ${isDarkMode ? styles.dark : ''}`} onClick={onClick}>
+        <button type="button" className={`${styles.gameCard} ${isDarkMode ? styles.dark : ''}`} onClick={onClick}>
             <div className={styles.gameImageWrapper}>
                 <img
                     src={getCoverImage()}
@@ -96,6 +88,6 @@ export const ProductCard = ({ product, onClick, isDarkMode = false }: ProductCar
             </div>
 
             <p className={styles.gameTitle}>{product.name}</p>
-        </div>
+        </button>
     );
 };

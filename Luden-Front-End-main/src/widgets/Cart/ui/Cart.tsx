@@ -8,7 +8,7 @@ import styles from './styles.module.css';
 import { useAppDispatch, useAppSelector } from '@shared/store/hooks';
 import { setCurrency } from '@features/Currency/model/currencySlice';
 import { COUNTRIES } from '@shared/const/countries';
-import { rtkApi } from '@shared/api/rtkApi';
+import { canCheckout, getCartTotal, getUnitPrice } from '@shared/lib/cartPricing';
 
 interface CartProps {
     isOpen: boolean;
@@ -35,62 +35,23 @@ export const Cart = ({
                      }: CartProps) => {
     const dispatch = useAppDispatch();
     const selectedCountry = useAppSelector(state => state.currency.selectedCountry);
-    const { data: userProfile } = rtkApi.useGetUserProfileQuery();
     const [showCountryDropdown, setShowCountryDropdown] = useState(false);
-    const [bonusPointsUsed, setBonusPointsUsed] = useState(0);
     const [showPaymentModal, setShowPaymentModal] = useState(false);
 
     const t = translations[language];
     const cart = t.cart;
     const countryNames = t.countries;
 
-    const getPrice = (game: { price?: string; priceValue?: number }): number => {
-        // Приоритет: используем priceValue (оригинальная цена из API), если доступна
-        if (game.priceValue !== undefined && game.priceValue !== null) {
-            return game.priceValue;
-        }
-        // Fallback: парсим строку цены
-        if (!game.price) return 0;
-        // Удаляем все нецифровые символы (включая пробелы, запятые, точки, валютные символы)
-        // Это обрабатывает форматы: "1 39 €", "139 €", "1,39 €", "1.39 €", "1 234,56 €"
-        // Просто извлекаем все цифры и объединяем их
-        const digitsOnly = game.price.replace(/\D/g, '');
-        const price = parseInt(digitsOnly, 10);
-        return isNaN(price) ? 0 : price;
-    };
-
-    const calculateTotal = (): number => {
-        const totalUah = items.reduce((sum, item) => {
-            const price = getPrice(item.game);
-            return sum + price * item.quantity;
-        }, 0);
-        return totalUah * selectedCountry.rate;
-    };
-
-    const total = calculateTotal();
-    
-    // Calculate total after bonus deduction
-    // 1 bonus point = 0.01 UAH (assuming 100 points = 1 UAH for simplicity, or adjust logic as needed)
-    // Let's assume 1 bonus point = 1 unit of currency for now, or use a conversion rate.
-    // Based on backend logic "bonusPoints = (int)Math.Floor(amountInUah * 0.1m)", 1 UAH spent gives 0.1 points.
-    // Usually 1 point = 1 unit of currency in redemption or a specific ratio.
-    // Let's assume 1 Bonus Point = 1 UAH discount.
-    const discountFromBonuses = bonusPointsUsed * selectedCountry.rate; 
-    const finalTotal = Math.max(0, total - discountFromBonuses);
-    
-    const formattedTotal = total.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    const formattedFinalTotal = finalTotal.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    
-    const bonuses = Math.floor((finalTotal / selectedCountry.rate) * 0.1); // Bonuses calculated on paid amount
+    const total = getCartTotal(items);
+    const checkoutReady = canCheckout(items) && total > 0;
+    const formattedTotal = total.toFixed(2);
 
     const handleGoToPayment = () => {
-        if (items.length === 0) return;
-        console.log('Opening payment modal...', { total: finalTotal, items, bonusPointsUsed });
+        if (!checkoutReady) return;
         setShowPaymentModal(true);
     };
 
     const handlePaymentSuccess = () => {
-        console.log('Payment successful!');
         onClearCart();
         setShowPaymentModal(false);
         alert(language === 'uk' ? 'Оплата успішна!' : 'Payment successful!');
@@ -130,7 +91,6 @@ export const Cart = ({
                                         language={language}
                                         isDarkMode={isDarkMode}
                                         currencySymbol={selectedCountry.symbol}
-                                        exchangeRate={selectedCountry.rate}
                                         onUpdateQuantity={onUpdateQuantity}
                                         onRemoveItem={onRemoveItem}
                                         onToggleAccountType={onToggleAccountType}
@@ -183,59 +143,21 @@ export const Cart = ({
                             </span>
                         </div>
 
-                        <div className={styles.bonusSection}>
-                            <h3>{cart.bonusesLuden}</h3>
-                            {userProfile ? (
-                                <div className={styles.bonusControl}>
-                                    <div className={styles.bonusInfo}>
-                                        <span>{cart.available}: {userProfile.bonusPoints}</span>
-                                        <span>{cart.used}: {bonusPointsUsed}</span>
-                                    </div>
-                                    <div className={styles.sliderContainer}>
-                                        <input
-                                            type="range"
-                                            min="0"
-                                            max={Math.min(userProfile.bonusPoints, Math.floor(total / selectedCountry.rate))} 
-                                            value={bonusPointsUsed}
-                                            onChange={e => setBonusPointsUsed(parseInt(e.target.value))}
-                                            className={styles.bonusSlider}
-                                        />
-                                        <div 
-                                            className={styles.sliderFill} 
-                                            style={{ width: `${(bonusPointsUsed / Math.min(userProfile.bonusPoints, Math.floor(total / selectedCountry.rate))) * 100}%` }}
-                                        ></div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <p>{cart.loginToUseBonuses || 'Login to use bonuses'}</p>
-                            )}
-                        </div>
-
                         <div className={styles.finalTotal}>
                             <div className={styles.finalRow}>
                                 <span>{cart.totalAmount}</span>
                                 <div className={styles.priceColumn}>
-                                    {bonusPointsUsed > 0 && (
-                                        <span className={styles.originalPrice}>
-                                            {formattedTotal} {selectedCountry.symbol}
-                                        </span>
-                                    )}
                                     <span className={styles.finalPrice}>
-                                        {formattedFinalTotal} {selectedCountry.symbol}
+                                        {formattedTotal} {selectedCountry.symbol}
                                     </span>
                                 </div>
-                            </div>
-                            <div className={styles.rewardRow}>
-                                <span>
-                                    {cart.reward} {bonuses} {cart.bonusesLudenReward}
-                                </span>
                             </div>
                         </div>
 
                         <button
                             className={styles.paymentBtn}
                             onClick={handleGoToPayment}
-                            disabled={items.length === 0}
+                            disabled={!checkoutReady}
                         >
                             {cart.goToPayment}
                         </button>
@@ -247,17 +169,16 @@ export const Cart = ({
             <PaymentModal
                 isOpen={showPaymentModal}
                 onClose={() => {
-                    console.log('Closing payment modal');
                     setShowPaymentModal(false);
                 }}
-                totalAmount={finalTotal}
+                totalAmount={total}
                 currency={selectedCountry.currency}
                 currencySymbol={selectedCountry.symbol}
-                bonusPointsUsed={bonusPointsUsed}
+                bonusPointsUsed={0}
                 cartItems={items.map(item => ({
                     productId: item.game.id,
                     quantity: item.quantity,
-                    price: getPrice(item.game),
+                    price: getUnitPrice(item.game),
                 }))}
                 onPaymentSuccess={handlePaymentSuccess}
                 language={language}

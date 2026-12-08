@@ -1,0 +1,23 @@
+  Entities -> C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Entities\bin\Debug\net8.0\Entities.dll
+  Application -> C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Application\bin\Debug\net8.0\Application.dll
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Migrations\20251111145918_hz.cs(8,26): warning CS8981: Имя типа "hz" содержит только строчные символы ASCII. Такие имена могут резервироваться для языка. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Migrations\20251111145918_hz.Designer.cs(15,19): warning CS8981: Имя типа "hz" содержит только строчные символы ASCII. Такие имена могут резервироваться для языка. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Repositories\UserRepository.cs(7,92): warning CS9107: Параметр "FirebaseRepository firebaseRepo" записан в состоянии включающего типа, а его значение также передается базовому конструктору. Значение также может быть записано базовым классом. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\FileStorage\FileStorageService.cs(53,33): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+  Infrastructure -> C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\bin\Debug\net8.0\Infrastructure.dll
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\Controllers\AuthorizationController.cs(11,129): warning CS9113: Параметр "userService" не прочитан. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\LudenWebAPI.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\Controllers\UserController.cs(261,34): warning CS8601: Возможно, назначение-ссылка, допускающее значение NULL. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\LudenWebAPI.csproj]
+  LudenWebAPI -> C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\bin\Debug\net9.0\LudenWebAPI.dll
+
+Сборка успешно завершена.
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Migrations\20251111145918_hz.cs(8,26): warning CS8981: Имя типа "hz" содержит только строчные символы ASCII. Такие имена могут резервироваться для языка. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Migrations\20251111145918_hz.Designer.cs(15,19): warning CS8981: Имя типа "hz" содержит только строчные символы ASCII. Такие имена могут резервироваться для языка. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Repositories\UserRepository.cs(7,92): warning CS9107: Параметр "FirebaseRepository firebaseRepo" записан в состоянии включающего типа, а его значение также передается базовому конструктору. Значение также может быть записано базовым классом. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\FileStorage\FileStorageService.cs(53,33): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\Infrastructure\Infrastructure.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\Controllers\AuthorizationController.cs(11,129): warning CS9113: Параметр "userService" не прочитан. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\LudenWebAPI.csproj]
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\Controllers\UserController.cs(261,34): warning CS8601: Возможно, назначение-ссылка, допускающее значение NULL. [C:\Data\Khnure\shupi\luden-ai-labs\Luden-Back-End-main\LudenWebAPI\LudenWebAPI.csproj]
+    Предупреждений: 6
+    Ошибок: 0
+
+Прошло времени 00:00:06.42

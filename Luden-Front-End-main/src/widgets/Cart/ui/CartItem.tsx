@@ -3,6 +3,7 @@ import { MdDelete, MdKeyboardArrowDown } from 'react-icons/md';
 import type { CartItem as CartItemType } from '@shared/types';
 import { translations } from '@shared/lib/i18n';
 import { getGamePlaceholder } from '@shared/lib/image-placeholder';
+import { getUnitPrice } from '@shared/lib/cartPricing';
 import styles from './styles.module.css';
 
 interface CartItemProps {
@@ -10,7 +11,6 @@ interface CartItemProps {
     language: 'en' | 'uk';
     isDarkMode: boolean;
     currencySymbol: string;
-    exchangeRate?: number;
     onUpdateQuantity: (gameId: number, quantity: number) => void;
     onRemoveItem: (gameId: number) => void;
     onToggleAccountType: (gameId: number) => void;
@@ -21,7 +21,6 @@ export const CartItemComponent = ({
     language,
     isDarkMode,
     currencySymbol,
-    exchangeRate = 1,
     onUpdateQuantity,
     onRemoveItem,
     onToggleAccountType,
@@ -77,7 +76,7 @@ export const CartItemComponent = ({
                         </button>
                     </div>
                     <span className={styles.itemPrice}>
-                        {formatPrice(item.game, currencySymbol, exchangeRate)}
+                        {`${getUnitPrice(item.game).toFixed(2)} ${currencySymbol}`}
                     </span>
                 </div>
             </div>
@@ -91,27 +90,3 @@ export const CartItemComponent = ({
         </div>
     );
 };
-
-// Вспомогательная функция для форматирования цены
-const formatPrice = (game: { price?: string; priceValue?: number }, currencySymbol: string, exchangeRate: number): string => {
-    const getPrice = (game: { price?: string; priceValue?: number }): number => {
-        if (game.priceValue !== undefined && game.priceValue !== null) {
-            return game.priceValue;
-        }
-        if (!game.price) return 0;
-        const digitsOnly = game.price.replace(/\D/g, '');
-        const price = parseInt(digitsOnly, 10);
-        return isNaN(price) ? 0 : price;
-    };
-    
-    const priceInUah = getPrice(game);
-    const convertedPrice = priceInUah * exchangeRate;
-    
-    // Format based on whether it's an integer or float
-    // For integer-like results (e.g. UAH), usually no decimals if round.
-    // For USD/EUR usually 2 decimals.
-    // Let's use standard locale string with decimals if needed.
-    
-    return `${convertedPrice.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} ${currencySymbol}`;
-};
-

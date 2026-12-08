@@ -24,9 +24,9 @@ namespace LudenWebAPI.Controllers
                 var bills = await billService.GetAllBillDtosAsync();
                 return Ok(bills);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred while retrieving bills: {ex.Message}");
+                return StatusCode(500, "Unable to load bills.");
             }
         }
 
@@ -50,9 +50,9 @@ namespace LudenWebAPI.Controllers
                 var bills = await billService.GetBillDtosByUserIdAsync(userId);
                 return Ok(bills);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred while retrieving user bills: {ex.Message}");
+                return StatusCode(500, "Unable to load bills.");
             }
         }
 
@@ -72,9 +72,9 @@ namespace LudenWebAPI.Controllers
             {
                 return NotFound($"Bill with ID {id} not found");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred while retrieving the bill: {ex.Message}");
+                return StatusCode(500, "Unable to load the bill.");
             }
         }
 
@@ -112,7 +112,9 @@ namespace LudenWebAPI.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"An error occurred while creating the bill: {ex.Message}");
+                // Internal storage details must not reach a public API response.
+                _ = ex;
+                return StatusCode(503, "The order could not be saved. Please try again.");
             }
         }
 

@@ -33,6 +33,7 @@ export interface Bill {
     id: number;
     userId: number;
     totalAmount: number;
+    currency: string;
     status: 'Pending' | 'Paid' | 'Cancelled' | 'Refunded' | 'Processing' | 'Completed';
     createdAt: string;
     updatedAt?: string;

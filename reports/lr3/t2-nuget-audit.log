@@ -1,0 +1,11 @@
+
+Использовались следующие источники:
+   https://api.nuget.org/v3/index.json
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+Проект "LudenWebAPI" содержит следующие уязвимые пакеты
+   [net9.0]: 
+   Транзитивный пакет      Разрешено   Уровень серьезности   URL-адрес рекомендаций                           
+   > OpenMcdf              2.3.1       Moderate              https://github.com/advisories/GHSA-jxpf-xq2m-q525
+                                       Moderate              https://github.com/advisories/GHSA-5qwm-7pvp-w988
+

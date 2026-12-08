@@ -17,6 +17,8 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Stripe;
+using LudenWebAPI.Security;
+using LudenWebAPI.Payments;
 using System.Text;
 using Product = Entities.Models.Product;
 using ProductService = Application.Services.ProductService;
@@ -38,7 +40,14 @@ public class Program
         {
             throw new InvalidOperationException("Configure Jwt:Key (at least 32 bytes), Jwt:Issuer, Jwt:Audience and Jwt:TokenExpiresHours.");
         }
-        StripeConfiguration.ApiKey = config.StripeOptions?.Secret;
+        var paymentMode = builder.Configuration["Payment:Mode"] ?? "Stripe";
+        var demoPayment = string.Equals(paymentMode, "Demo", StringComparison.OrdinalIgnoreCase);
+        if (demoPayment && !builder.Environment.IsDevelopment())
+            throw new InvalidOperationException("Demo payments are available only in Development.");
+        if (!demoPayment && !string.Equals(paymentMode, "Stripe", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Payment:Mode must be Stripe or Demo.");
+        if (!demoPayment)
+            StripeConfiguration.ApiKey = config.StripeOptions?.Secret;
         builder.Services.AddSingleton(config);
 
         builder.Services.AddSingleton<FirebaseService>();
@@ -112,8 +121,16 @@ public class Program
         builder.Services.AddScoped<IGoogleTokenValidator, GoogleTokenValidator>();
         builder.Services.AddScoped<IBillService, BillService>();
         builder.Services.AddScoped<IFileService, Application.Services.FileService>();
-        builder.Services.AddScoped<IStripeService, StripeService>();
-        builder.Services.AddScoped<IPasswordHasher, Sha256PasswordHasher>();
+        if (demoPayment)
+        {
+            builder.Services.AddSingleton<DemoPaymentState>();
+            builder.Services.AddScoped<IStripeService, DemoPaymentService>();
+        }
+        else
+        {
+            builder.Services.AddScoped<IStripeService, StripeService>();
+        }
+        builder.Services.AddScoped<IPasswordHasher, IdentityPasswordHasher>();
         builder.Services.AddScoped<IProductService, ProductService>();
         builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 

@@ -13,5 +13,7 @@ export function getCartTotal(items: PricedCartItem[]): number {
 }
 
 export function canCheckout(items: PricedCartItem[]): boolean {
-    return items.length > 0 && items.every(item => Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 100);
+    return items.length > 0 && items.every(item =>
+        Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 100 && getUnitPrice(item.game) > 0
+    );
 }

@@ -23,9 +23,9 @@ namespace LudenWebAPI.Controllers
                 var products = await productService.GetAllProductDtosAsync();
                 return Ok(products);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred while retrieving products: {ex.Message}");
+                return StatusCode(503, "Unable to load products. Please try again.");
             }
         }
 
@@ -43,9 +43,9 @@ namespace LudenWebAPI.Controllers
             {
                 return NotFound($"Product with ID {id} not found");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred while retrieving the product: {ex.Message}");
+                return StatusCode(503, "Unable to load the product. Please try again.");
             }
         }
 

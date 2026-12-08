@@ -9,12 +9,16 @@ const getInitialCountry = (): Country => {
     try {
         const saved = localStorage.getItem('selectedCountry');
         if (saved) {
-            return JSON.parse(saved);
+            const parsed: unknown = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object' && 'nameKey' in parsed) {
+                const supported = COUNTRIES.find(country => country.nameKey === parsed.nameKey);
+                if (supported) return supported;
+            }
         }
     } catch (e) {
         console.error('Failed to load currency from storage', e);
     }
-    return COUNTRIES[0]; // Default to Ukraine
+    return COUNTRIES[0]; // The checkout currently supports EUR only.
 };
 
 const initialState: CurrencyState = {
@@ -26,8 +30,9 @@ export const currencySlice = createSlice({
     initialState,
     reducers: {
         setCurrency: (state, action: PayloadAction<Country>) => {
-            state.selectedCountry = action.payload;
-            localStorage.setItem('selectedCountry', JSON.stringify(action.payload));
+            const supported = COUNTRIES.find(country => country.nameKey === action.payload.nameKey) ?? COUNTRIES[0];
+            state.selectedCountry = supported;
+            localStorage.setItem('selectedCountry', JSON.stringify(supported));
         },
     },
 });

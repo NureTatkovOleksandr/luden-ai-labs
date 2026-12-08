@@ -78,7 +78,7 @@ namespace Infrastructure.Repositories
             if (result.IsSuccess)
                 Console.WriteLine($"Успешно добавлено в Firebase: {_collectionName}/{entity.Id}");
             else
-                Console.WriteLine($"Ошибка добавления: {result.Message}");
+                throw new IOException($"Unable to add {_collectionName}/{entity.Id}: {result.Message}");
         }
 
         public async Task RemoveAsync(T entity)
@@ -90,7 +90,7 @@ namespace Infrastructure.Repositories
             if (result.IsSuccess)
                 Console.WriteLine($"Удалено: {_collectionName}/{entity.Id}");
             else
-                Console.WriteLine($"Ошибка удаления: {result.Message}");
+                throw new IOException($"Unable to delete {_collectionName}/{entity.Id}: {result.Message}");
         }
 
         public async Task RemoveByIdAsync(ulong id)
@@ -99,7 +99,7 @@ namespace Infrastructure.Repositories
             if (result.IsSuccess)
                 Console.WriteLine($"Удалено: {_collectionName}/{id}");
             else
-                Console.WriteLine($"Ошибка удаления: {result.Message}");
+                throw new IOException($"Unable to delete {_collectionName}/{id}: {result.Message}");
         }
 
         public async Task UpdateAsync(T entity)
@@ -111,14 +111,14 @@ namespace Infrastructure.Repositories
             if (result.IsSuccess)
                 Console.WriteLine($"Обновлено: {_collectionName}/{entity.Id}");
             else
-                Console.WriteLine($"Ошибка обновления: {result.Message}");
+                throw new IOException($"Unable to update {_collectionName}/{entity.Id}: {result.Message}");
         }
 
         public async Task<T?> GetByIdAsync(ulong id)
         {
             var result = await _firebaseRepo.GetAsync<T>($"{_collectionName}/{id}", new ConsoleFirebaseListener());
-            if (!result.IsSuccess || string.IsNullOrWhiteSpace(result.RawJson))
-                return null;
+            if (!result.IsSuccess) throw new IOException($"Unable to read {_collectionName}.");
+            if (string.IsNullOrWhiteSpace(result.RawJson)) throw new IOException($"Empty {_collectionName} response.");
 
             if (result.RawJson.Trim().Equals("null", StringComparison.OrdinalIgnoreCase))
                 return null;
@@ -130,8 +130,7 @@ namespace Infrastructure.Repositories
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[Firebase десериализация] Ошибка: {ex.Message}");
-                return null;
+                throw new IOException($"Invalid {_collectionName} response.", ex);
             }
         }
 
@@ -139,8 +138,8 @@ namespace Infrastructure.Repositories
         {
             var result = await _firebaseRepo.GetAsync<Dictionary<string, T>>(_collectionName, new ConsoleFirebaseListener());
 
-            if (!result.IsSuccess || string.IsNullOrWhiteSpace(result.RawJson))
-                return Enumerable.Empty<T>();
+            if (!result.IsSuccess) throw new IOException($"Unable to read {_collectionName}.");
+            if (string.IsNullOrWhiteSpace(result.RawJson)) throw new IOException($"Empty {_collectionName} response.");
 
             var json = result.RawJson.Trim();
 
@@ -174,7 +173,7 @@ namespace Infrastructure.Repositories
             }
             catch { }
 
-            return Enumerable.Empty<T>();
+            throw new IOException($"Invalid {_collectionName} response.");
         }
     }
 

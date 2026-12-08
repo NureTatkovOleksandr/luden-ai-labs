@@ -65,6 +65,11 @@ public class FirebaseService
         return await SendAsync(path, HttpMethod.Put, data);
     }
 
+    public async Task<FirebaseResult> PatchAsync(string path, object data)
+    {
+        return await SendAsync(path, HttpMethod.Patch, data);
+    }
+
     public async Task<FirebaseResult> DeleteAsync(string path)
     {
         return await SendAsync(path, HttpMethod.Delete);

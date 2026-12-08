@@ -7,10 +7,9 @@ import BillService from '../../services/BillService';
 import { Loader } from '@shared/ui';
 import styles from './PaymentModal.module.css';
 
-// Замените на ваш публичный ключ Stripe (Publishable key из Stripe Dashboard)
-const STRIPE_PUBLIC_KEY = 'pk_test_51SYPe5AZDP0okACh2KaRucLJiQLCkkxkSOCXrfJEek66DZ9RQbkCeLouIBi8Z4yWTHVn07graxujBZCRw4m5r0bh00r5yAKjjS';
-
-const stripePromise = loadStripe(STRIPE_PUBLIC_KEY);
+const DEMO_PAYMENT = import.meta.env.VITE_PAYMENT_MODE === 'demo';
+const STRIPE_PUBLIC_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = DEMO_PAYMENT || !STRIPE_PUBLIC_KEY ? null : loadStripe(STRIPE_PUBLIC_KEY);
 
 interface PaymentModalProps {
     isOpen: boolean;
@@ -44,7 +43,6 @@ interface PaymentFormProps {
 const PaymentForm = ({
     totalAmount,
     currency,
-    currencySymbol,
     bonusPointsUsed = 0,
     cartItems,
     onClose,
@@ -57,7 +55,11 @@ const PaymentForm = ({
     const [error, setError] = useState<string | null>(null);
     const [processing, setProcessing] = useState(false);
     const [clientSecret, setClientSecret] = useState<string | null>(null);
+    const [billTotal, setBillTotal] = useState<number | null>(null);
+    const [billCurrency, setBillCurrency] = useState<string | null>(null);
+    const [declined, setDeclined] = useState(false);
     const initializationStarted = useRef(false);
+    const submissionStarted = useRef(false);
 
     const t = language === 'uk' ? {
         orderSummary: 'Деталі замовлення',
@@ -69,6 +71,9 @@ const PaymentForm = ({
         processing: 'Обробка...',
         creatingOrder: 'Створення замовлення...',
         paymentFailed: 'Помилка оплати',
+        paymentDeclined: 'Тестову оплату відхилено. Кошик збережено.',
+        decline: 'Відхилити тестову оплату',
+        demo: 'Тестова оплата без реального списання',
     } : {
         orderSummary: 'Order Summary',
         subtotal: 'Subtotal',
@@ -79,6 +84,9 @@ const PaymentForm = ({
         processing: 'Processing...',
         creatingOrder: 'Creating order...',
         paymentFailed: 'Payment failed',
+        paymentDeclined: 'Demo payment declined. Your cart is unchanged.',
+        decline: 'Decline demo payment',
+        demo: 'Demo payment; no real charge',
     };
 
     useEffect(() => {
@@ -99,6 +107,12 @@ const PaymentForm = ({
                 if (cartItems.length === 0) {
                     throw new Error('An order must contain at least one item');
                 }
+                if (currency !== 'EUR') {
+                    throw new Error('Only EUR checkout is currently supported. No order was created.');
+                }
+                if (!DEMO_PAYMENT && !STRIPE_PUBLIC_KEY) {
+                    throw new Error('Stripe publishable key is not configured. No order was created.');
+                }
                 // Создаем счет
                 const bill = await BillService.createBill({
                     currency: currency || 'EUR',
@@ -109,6 +123,11 @@ const PaymentForm = ({
                 if (!bill) {
                     throw new Error('Failed to create bill');
                 }
+                if (bill.currency !== 'EUR' || !Number.isFinite(bill.totalAmount) || bill.totalAmount <= 0) {
+                    throw new Error('The server returned an unsupported bill amount or currency.');
+                }
+                setBillTotal(bill.totalAmount);
+                setBillCurrency(bill.currency);
 
                 // Создаем платежное намерение
                 const paymentIntent = await PaymentService.createPaymentIntent(bill.id);
@@ -132,48 +151,63 @@ const PaymentForm = ({
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
 
-        if (!stripe || !elements || !clientSecret) {
+        if (submissionStarted.current || !clientSecret || (!DEMO_PAYMENT && (!stripe || !elements))) {
             return;
         }
 
+        submissionStarted.current = true;
         setProcessing(true);
         setError(null);
 
         try {
-            const cardElement = elements.getElement(CardElement);
-            if (!cardElement) {
-                throw new Error('Card element not found');
+            if (DEMO_PAYMENT) {
+                const completed = await PaymentService.completePayment(clientSecret);
+                if (!completed?.success) throw new Error(t.paymentFailed);
+            } else {
+                const cardElement = elements!.getElement(CardElement);
+                if (!cardElement) throw new Error('Card element not found');
+                const { error: stripeError, paymentIntent } = await stripe!.confirmCardPayment(clientSecret, {
+                    payment_method: { card: cardElement },
+                });
+                if (stripeError) throw new Error(stripeError.message);
+                if (paymentIntent?.status !== 'succeeded') throw new Error(t.paymentFailed);
+                const completed = await PaymentService.completePayment(paymentIntent.id);
+                if (!completed?.success) throw new Error(t.paymentFailed);
             }
-
-            // Подтверждаем платеж
-            const { error: stripeError, paymentIntent } = await stripe.confirmCardPayment(
-                clientSecret,
-                {
-                    payment_method: {
-                        card: cardElement,
-                    },
-                }
-            );
-
-            if (stripeError) {
-                throw new Error(stripeError.message);
-            }
-
-            if (paymentIntent && paymentIntent.status === 'succeeded') {
-                // Завершаем платеж на бэкенде
-                console.log('Payment succeeded, completing on backend...', paymentIntent.id);
-                await PaymentService.completePayment(paymentIntent.id);
-
-                // Уведомляем об успешной оплате
-                onPaymentSuccess();
-                onClose();
-            }
+            onPaymentSuccess();
+            onClose();
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : t.paymentFailed);
             console.error('Payment error:', err);
         } finally {
             setProcessing(false);
+            submissionStarted.current = false;
         }
+    };
+
+    const handleDecline = async () => {
+        if (!DEMO_PAYMENT || !clientSecret || submissionStarted.current) return;
+        submissionStarted.current = true;
+        setProcessing(true);
+        try {
+            await PaymentService.updatePaymentStatus({ paymentIntentId: clientSecret, paymentMethod: '', action: 'decline' });
+            setDeclined(true);
+            setError(t.paymentDeclined);
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : t.paymentFailed);
+        } finally {
+            submissionStarted.current = false;
+            setProcessing(false);
+        }
+    };
+
+    const handleCancel = async () => {
+        if (DEMO_PAYMENT && clientSecret && !submissionStarted.current) {
+            try {
+                await PaymentService.updatePaymentStatus({ paymentIntentId: clientSecret, paymentMethod: '', action: 'cancel' });
+            } catch { /* Closing a pending demo intent never clears the cart. */ }
+        }
+        onClose();
     };
 
     if (!clientSecret) {
@@ -203,19 +237,20 @@ const PaymentForm = ({
 
     return (
         <form onSubmit={handleSubmit}>
+            {DEMO_PAYMENT && <p>{t.demo}</p>}
             <div className={styles.orderSummary}>
                 <h3>{t.orderSummary}</h3>
                 <div className={styles.summaryRow}>
                     <span>{t.subtotal}</span>
-                    <span>{totalAmount.toFixed(2)} {currencySymbol}</span>
+                    <span>{billTotal!.toFixed(2)} {billCurrency}</span>
                 </div>
                 <div className={`${styles.summaryRow} ${styles.total}`}>
                     <span>{t.total}</span>
-                    <span>{totalAmount.toFixed(2)} {currencySymbol}</span>
+                    <span>{billTotal!.toFixed(2)} {billCurrency}</span>
                 </div>
             </div>
 
-            <div className={styles.paymentForm}>
+            {!DEMO_PAYMENT && <div className={styles.paymentForm}>
                 <div className={styles.formGroup}>
                     <label>{t.paymentMethod}</label>
                     <div className={styles.stripeElement}>
@@ -234,7 +269,7 @@ const PaymentForm = ({
                         />
                     </div>
                 </div>
-            </div>
+            </div>}
 
             {error && (
                 <div className={`${styles.errorMessage} ${isDarkMode ? styles.dark : ''}`}>
@@ -246,17 +281,22 @@ const PaymentForm = ({
                 <button
                     type="button"
                     className={styles.cancelButton}
-                    onClick={onClose}
+                    onClick={handleCancel}
                     disabled={processing}
                 >
                     {t.cancel}
                 </button>
+                {DEMO_PAYMENT && (
+                    <button type="button" className={styles.cancelButton} onClick={handleDecline} disabled={processing || declined}>
+                        {t.decline}
+                    </button>
+                )}
                 <button
                     type="submit"
                     className={styles.payButton}
-                    disabled={!stripe || processing}
+                    disabled={processing || declined || (!DEMO_PAYMENT && !stripe)}
                 >
-                    {processing ? t.processing : `${t.pay} ${totalAmount.toFixed(2)} ${currencySymbol}`}
+                    {processing ? t.processing : `${t.pay} ${billTotal!.toFixed(2)} ${billCurrency}`}
                 </button>
             </div>
         </form>

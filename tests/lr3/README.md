@@ -1,41 +1,55 @@
-# LR3 tests — Windows PowerShell
+# LR3: відтворення перевірок Luden (Windows PowerShell)
 
-Run from the repository root. Requirements: Node.js 24, .NET SDK 9.0.317,
-local `npm-cli.js` or npm 11, and restored backend packages. API tests spawn
-the compiled `LudenWebAPI.dll` and a local fake Firebase REST service.
-No real cloud credentials or Stripe account are needed.
+Потрібні Node.js 24, npm 11, .NET SDK 9. Команди виконуються з кореня репозиторію. Тести піднімають справжній ASP.NET API та локальну фальшиву Firebase REST базу на випадкових портах; Stripe та хмарні ключі не потрібні.
 
 ```powershell
-$env:DOTNET_CLI_HOME="$PWD\.tools\dotnet"
-$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
-$env:NUGET_PACKAGES="$PWD\.tools\dotnet\.nuget\packages"
-$env:DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER='1'
-dotnet restore Luden-Back-End-main/LudenWebAPI/LudenWebAPI.sln --source $env:NUGET_PACKAGES
-dotnet build Luden-Back-End-main/LudenWebAPI/LudenWebAPI.sln --no-restore
+$env:DOTNET_CLI_HOME = "$PWD\.local\dotnet-home"
+$env:NUGET_PACKAGES = "$PWD\.local\nuget-packages"
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER = '1'
+dotnet restore Luden-Back-End-main/LudenWebAPI.sln
+dotnet build Luden-Back-End-main/LudenWebAPI/LudenWebAPI.csproj --no-restore -m:1 -p:UseSharedCompilation=false
+Push-Location Luden-Front-End-main
+npm ci
+npm run build
+npm run lint
+Pop-Location
+```
+
+Збірка створює `Luden-Back-End-main/LudenWebAPI/bin/Debug/net9.0/LudenWebAPI.dll`, який запускає `tests/lr3/harness.mjs`. `-m:1` усуває нестійкий збій паралельної збірки на перевіреному Windows стенді. `npm run lint` може завершитися з помилками; залишок задокументовано у звіті.
+
+## Набори
+
+```powershell
+# T0 на поточному коді:
 node --test tests/lr3/api-t0.test.mjs
-node --test tests/lr3/api-t1.test.mjs
+# T2 API включає всі твердження T0, T1, пізніший кейс Антона та нові перевірки:
+node --test tests/lr3/api-t0.test.mjs tests/lr3/api-t1.test.mjs tests/lr3/api-remediation.test.mjs
+# Frontend функції:
 node --experimental-strip-types --test tests/lr3/frontend-*.test.mjs
 ```
 
-The restore source above assumes the workspace cache has packages. If not,
-restore from the configured NuGet feed. The API tests require localhost ports.
-The fake Firebase database is reset before each case. `setBillStatus` writes
-only the fixture state to simulate a completed external payment; it does not
-exercise Stripe's live API.
+`api-t0.test.mjs` не змінювався; оракули 401 для профілю та порожньої бібліотеки нового користувача включені повністю. Кейс Антона для UAH → 400 не входить до історичної матриці на `deb962a`.
 
-For coverage, install `dotnet-coverage` 18.12.0 and run the same code R0 with
-the two frozen test sets:
+## Покриття
+
+Встановити `dotnet-coverage` 18.12.0. Обидва набори запускати на одному коді й з однаковою тестовою ізоляцією:
 
 ```powershell
-dotnet-coverage collect node --test tests/lr3/api-t0.test.mjs -f cobertura -o reports/lr3/coverage-t0.cobertura.xml
-dotnet-coverage collect node --test tests/lr3/api-t1.test.mjs -f cobertura -o reports/lr3/coverage-t1.cobertura.xml
-.\reports\lr3\coverage-summary.ps1 reports/lr3/coverage-t0.cobertura.xml
-.\reports\lr3\coverage-summary.ps1 reports/lr3/coverage-t1.cobertura.xml
+dotnet-coverage collect node --test tests/lr3/api-t0.test.mjs -f cobertura -o reports/lr3/t2-on-final-code-t0.cobertura.xml
+dotnet-coverage collect node --test tests/lr3/api-t0.test.mjs tests/lr3/api-t1.test.mjs tests/lr3/api-remediation.test.mjs -f cobertura -o reports/lr3/t2-api.cobertura.xml
+.\reports\lr3\coverage-summary.ps1 reports/lr3/t2-on-final-code-t0.cobertura.xml
+.\reports\lr3\coverage-summary.ps1 reports/lr3/t2-api.cobertura.xml
 ```
 
-To repeat a mutation, copy `Luden-Back-End-main` from tag
-`lab03-r0-reconstructed`, apply the relevant `reports/lr3/M*-final.patch`
-change to the matching source file, build that copy, then set
-`$env:LR3_BACKEND_ROOT` to its absolute path. Run T0 and T1 against the same
-copy and unset that environment variable afterward. The patches contain the
-one-line behavioral changes and the report records the observed outcome.
+## Браузерний стенд
+
+Після збірки API і `npm ci` запустити `node tools/lr3-manual-stack.mjs` з кореня та відкрити `http://127.0.0.1:5174/Luden-Front-End/`. Seed має чотири товари з жанрами Adventure/Puzzle; API працює на :5195, тестова база на :5196. Demo режим доступний лише в Development і не робить реальних платежів.
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5196/__control -ContentType application/json -Body '{"failProductsOnce":true}'
+```
+
+Після команди відновити сторінку, перевірити помилку та кнопку `Try again`, натиснути її й перевірити появу товарів. Для стану завантаження встановити `productsDelayMs` (наприклад 1500) через той самий endpoint і відновити сторінку. Нові та історичні протоколи лежать окремо у `reports/lr3/`.
+
+Для M1–M3 використати код R0 (`lab03-r0-reconstructed`), архівні патчі `reports/lr3/M*-final.patch` і відповідні логи. Це окремий зріз від T2.

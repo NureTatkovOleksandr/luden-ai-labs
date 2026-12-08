@@ -1,0 +1,63 @@
+dotnet-coverage v18.12.0.0 [win-x64 - .NET 8.0.30]
+
+SessionId: ecdf4e5f-556a-4a24-9907-891d12e4f09d
+✔ AC-03 catalog storage error is not mistaken for an empty catalog and retry succeeds (1658.2892ms)
+✔ NFR-03 failed atomic Firebase write leaves no bill or bill items (352.9456ms)
+✔ AC-07 atomic order writes every item with the server EUR total (224.861ms)
+✔ security new password hashes use a random salt and verify (275.0374ms)
+✔ security legacy SHA-256 hash migrates only after correct login (280.2085ms)
+✔ AC-07 demo EUR payment uses the bill amount and unlocks only the owner library (862.9022ms)
+✔ AC-07.3 declined demo payment keeps earlier purchases but not the new game (385.4186ms)
+✔ AC-07.5 cancelled demo intent does not grant a game (342.9475ms)
+✔ AC-07.4 repeated demo completion has one payment and one license per copy (566.508ms)
+✔ security another buyer cannot complete the demo intent (683.7759ms)
+✔ security a buyer sees only license keys from their own paid bill items (1024.4622ms)
+✔ NFR-03 failed demo delivery patch leaves bill pending and can retry once (739.1122ms)
+✔ T0-01 visitor can read the catalog (1642.5185ms)
+✔ T0-02 buyer registers and signs in (351.8972ms)
+✔ T0-03 catalog details match the chosen game (8.9575ms)
+✔ T0-04 profile requires authentication (5.8856ms)
+✔ T0-05 an account without purchases has an empty library (212.4998ms)
+✔ AC-01.2 valid registration creates one account (1762.287ms)
+✔ AC-01.3 duplicate email is rejected (118.6645ms)
+✔ AC-02.1 correct password signs in (228.6188ms)
+✔ AC-02.3 wrong password is rejected (197.8213ms)
+✔ BR-01 public catalog lists current games (8.4408ms)
+✔ AC-05 details identify the selected product (7.8179ms)
+✔ BR-02 buyer cannot update a product (237.76ms)
+✔ BR-02 administrator can update a product (189.6797ms)
+✔ AC-05 product name with apostrophe survives update and read (187.8348ms)
+✔ NFR invalid product price leaves old product unchanged (315.612ms)
+✔ AC-07 empty order is rejected without persistence (397.6774ms)
+✔ AC-07 missing items are rejected (343.298ms)
+✔ AC-07 zero quantity is rejected (320.291ms)
+✔ AC-07 unknown product is rejected without partial bill (339.9236ms)
+✔ BR-01 order belongs to token owner, not supplied userId (635.267ms)
+✔ AC-07 client cannot create Paid order or library access (320.8107ms)
+✔ AC-07 server computes total and prices from catalog (307.2056ms)
+✔ AC-08 Pending order does not unlock purchased game (297.201ms)
+✔ AC-08 Paid order unlocks the purchased game for its owner (389.161ms)
+✔ AC-08 Completed order unlocks the purchased game for its owner (313.1822ms)
+✔ AC-08 paid game remains absent from another buyer library (673.4899ms)
+✔ BR-01 unauthenticated user cannot list bills (6.5418ms)
+✔ BR-01 buyer cannot read another buyer bill by ID (712.3862ms)
+✔ BR-04 buyer cannot forge Paid status through PUT (418.6628ms)
+✔ BR-04 buyer cannot delete order history (357.2363ms)
+✔ BR-01 buyer cannot list all user accounts (348.4737ms)
+✔ BR-01 buyer cannot read another user by ID (475.3776ms)
+✔ BR-01 buyer cannot read another full profile (638.4649ms)
+✔ BR-01 buyer cannot delete another account (520.3411ms)
+✔ BR-02 buyer cannot delete product file (329.8277ms)
+✔ BR-01 another buyer cannot read avatar metadata (862.25ms)
+✔ BR-01 another buyer cannot delete avatar (836.2655ms)
+✔ BR-01 public product metadata does not disclose avatar metadata (419.2137ms)
+✔ AC-07 unsupported currency is rejected without creating a bill (377.1037ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16051.4402
+Результаты по объемам протестированного кода: reports/lr3/t2-api.cobertura.xml

@@ -97,15 +97,20 @@ namespace Application.Services
 
         private async Task<LoginStatus> LoginUserWithPasswordAsync(string email, string password)
         {
-            if (!await userRepository.ExistsByEmailAsync(email))
-            {
+            var user = await userRepository.GetByEmailAsync(email);
+            if (user == null)
                 return LoginStatus.IncorrectEmail;
+
+            if (string.IsNullOrEmpty(user.PasswordHash)) return LoginStatus.IncorrectPassword;
+            var result = passwordHasher.Verify(password, user.PasswordHash);
+            if (result == PasswordCheckResult.Failed) return LoginStatus.IncorrectPassword;
+            if (result == PasswordCheckResult.SuccessRehashNeeded)
+            {
+                user.PasswordHash = passwordHasher.Hash(password);
+                user.UpdatedAt = DateTime.UtcNow;
+                await userRepository.UpdateAsync(user);
             }
-
-            string passwordHash = passwordHasher.Hash(password);
-            bool isPasswordValid = await userRepository.IsPasswordValidByEmailAsync(email, passwordHash);
-
-            return isPasswordValid ? LoginStatus.Success : LoginStatus.IncorrectPassword;
+            return LoginStatus.Success;
         }
 
         private async Task<LoginStatus> LoginUserWithGoogleAsync(string googleJwtToken)

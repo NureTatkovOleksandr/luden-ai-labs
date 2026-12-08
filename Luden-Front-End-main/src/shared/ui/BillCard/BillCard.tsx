@@ -29,7 +29,7 @@ export const BillCard = ({ bill, onDelete }: BillCardProps) => {
 
     const colors = getStatusColors();
 
-    const formatCurrency = (amount: number) => `${amount.toFixed(0)} ₴`;
+    const formatCurrency = (amount: number) => `${amount.toFixed(2)} ${bill.currency || 'EUR'}`;
 
     const formatDate = (dateString: string) =>
         new Date(dateString).toLocaleDateString('en-US', {

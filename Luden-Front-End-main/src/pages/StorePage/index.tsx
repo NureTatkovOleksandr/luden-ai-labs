@@ -646,9 +646,12 @@ export const StorePage = () => {
                         <Loader size="large" />
                     </div>
                 ) : productsError ? (
-                    <p className={styles.noGames}>
-                        {t('errorLoadingProducts') || 'Error loading products. Please try again later.'}
-                    </p>
+                    <div className={styles.noGames} role="alert">
+                        <p>{language === 'uk' ? 'Не вдалося завантажити товари. Спробуйте ще раз.' : 'Could not load products. Please try again.'}</p>
+                        <button type="button" onClick={() => refetchProducts()}>
+                            {language === 'uk' ? 'Спробувати ще раз' : 'Try again'}
+                        </button>
+                    </div>
                 ) : filteredGames.length === 0 ? (
                     <p className={styles.noGames}>
                         {t('noGames')}

@@ -114,8 +114,9 @@ namespace Infrastructure.Repositories
             var paidBillIds = paidBills.Select(b => b.Id).ToHashSet();
 
             // Фильтруем BillItems только для оплаченных счетов
-            var productIds = allBillItems
-                .Where(bi => paidBillIds.Contains(bi.BillId))
+            var ownedBillItems = allBillItems.Where(bi => paidBillIds.Contains(bi.BillId)).ToList();
+            var ownedBillItemIds = ownedBillItems.Select(bi => bi.Id).ToHashSet();
+            var productIds = ownedBillItems
                 .Select(bi => bi.ProductId)
                 .Distinct()
                 .ToList();
@@ -152,7 +153,7 @@ namespace Infrastructure.Repositories
                     product.Region = allRegions.FirstOrDefault(r => r.Id == product.RegionId);
                 }
 
-                product.Licenses = allLicenses.Where(l => l.ProductId == product.Id).ToList();
+                product.Licenses = allLicenses.Where(l => l.ProductId == product.Id && ownedBillItemIds.Contains(l.BillItemId)).ToList();
             }
 
             return userProducts;

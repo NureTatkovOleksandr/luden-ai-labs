@@ -1,0 +1,13 @@
+✔ T0-01 visitor can read the catalog (882.8906ms)
+✔ T0-02 buyer registers and signs in (318.3625ms)
+✔ T0-03 catalog details match the chosen game (7.0622ms)
+✔ T0-04 profile requires authentication (5.4252ms)
+✔ T0-05 an account without purchases has an empty library (190.6556ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3555.2339

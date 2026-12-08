@@ -76,6 +76,7 @@ export interface BillDto {
   createdAt: string;
   updatedAt?: string | null;
   totalAmount: number;
+  currency?: string | null;
   status: string | null;
   billItems?: BillItemDto[] | null;
 }

@@ -56,13 +56,11 @@ namespace Application.Services
                 UpdatedAt = DateTime.Now
             };
 
-            await repository.AddAsync(bill);
-
+            var billItems = new List<BillItem>();
             foreach (var (product, quantity) in resolved)
             {
                 var billItem = new BillItem
                 {
-                    BillId = bill.Id,
                     ProductId = product.Id,
                     Quantity = quantity,
                     PriceAtPurchase = product.Price,
@@ -71,8 +69,10 @@ namespace Application.Services
                     Bill = bill,
                     Product = product
                 };
-                await billItemRepository.AddAsync(billItem);
+                billItems.Add(billItem);
             }
+
+            await repository.CreateWithItemsAsync(bill, billItems);
 
             return bill;
         }
@@ -131,6 +131,7 @@ namespace Application.Services
                 Id = bill.Id,
                 CreatedAt = bill.CreatedAt,
                 TotalAmount = bill.TotalAmount,
+                Currency = bill.Currency,
                 Status = bill.Status.ToString(),
                 BillItems = bill.BillItems?.Select(bi => new BillItemDto
                 {

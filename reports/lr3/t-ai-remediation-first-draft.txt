@@ -1,0 +1,60 @@
+LR3 remediation AI test proposal, captured before code edits and before running
+the proposed cases on 2026-12-08. This is a new T_AI cycle for T2; it is not
+the missing historical first reply for T1. Review against Input Pack and the
+current API is required before moving any case into tests/lr3/.
+
+```js
+import test, { before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { start, stop, reset, api, buyer, register, login, seedProduct, count, values } from './harness.mjs';
+
+before(start); after(stop); beforeEach(reset);
+
+// T2-01 / BR-03: retain a real T0 oracle in the full suite.
+test('profile requires a token', async () => {
+  assert.equal((await api('/User/profile')).status, 401);
+});
+
+// T2-02 / AC-08.3: retain the empty-library T0 oracle.
+test('new buyer has an empty library', async () => {
+  const { token } = await buyer();
+  assert.deepEqual((await api('/User/products', { token })).data, []);
+});
+
+// T2-03 / AC-07: the server amount must be the catalog amount, not a UI conversion.
+test('two fractional-price copies keep EUR total', async () => {
+  seedProduct({ price: 19.99 });
+  const { user, token } = await buyer();
+  const result = await api('/Bill', { method: 'POST', token, body: {
+    userId: user.Id, currency: 'EUR', totalAmount: 0.44,
+    items: [{ productId: 1, quantity: 2, price: 0.22 }]
+  }});
+  assert.equal(result.status, 201);
+  assert.equal(result.data.totalAmount, 39.98);
+});
+
+// T2-04 / NFR-03: fixture should force a Firebase write rejection; no partial data.
+test('failed multi-path write leaves no bill or items', async () => {
+  // Proposed fixture operation: failNextFirebasePatch(500).
+  // Create a valid order; expect 5xx and counts 0/0 after the failed request.
+});
+
+// T2-05 / AC-07.3: a declined demo payment must not unlock the new game.
+test('declined demo payment leaves existing library unchanged', async () => {
+  // Proposed adapter API: create intent, decline, then GET /User/products.
+});
+
+// T2-06 / AC-07.4: pending confirmation cannot run twice.
+test('concurrent demo confirmation has one financial effect', async () => {
+  // Proposed adapter API: submit twice; assert one payment order and one license.
+});
+
+// T2-07 / security: a successful legacy SHA-256 login upgrades the stored hash.
+test('legacy password hash migrates after successful login', async () => {
+  // Seed one legacy user; assert new hash format only after correct password.
+});
+```
+
+Review notes to be recorded in docs/ai-log.md: T2-01/02 duplicate existing T0
+and should be included by the runner rather than copied; T2-04/05/06/07 need
+fixture and API details, so this first draft is intentionally incomplete.

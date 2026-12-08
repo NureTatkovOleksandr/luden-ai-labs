@@ -80,8 +80,8 @@ export const ProfilePage = () => {
     const navigate = useNavigate();
     const { isDarkMode, toggleDarkMode } = useTheme();
     const { data: profileData, refetch: refetchProfile } = useGetUserProfileQuery();
-    const { data: billsData, isLoading: isLoadingBills, refetch: refetchBills } = useGetUserBillsQuery();
-    const { data: productsData, isLoading: isLoadingProducts } = useGetUserProductsQuery();
+    const { data: billsData, isLoading: isLoadingBills, refetch: refetchBills } = useGetUserBillsQuery(undefined, { refetchOnMountOrArgChange: true });
+    const { data: productsData, isLoading: isLoadingProducts } = useGetUserProductsQuery(undefined, { refetchOnMountOrArgChange: true });
     const { data: favoritesData, isLoading: isLoadingFavorites } = useGetFavoritesQuery();
     const [updateUser] = useUpdateUserMutation();
     const [login] = useLoginMutation();

@@ -15,6 +15,8 @@ let apiProcess;
 let apiBase;
 let startupOutput = '';
 let records = new Map();
+let failNextPatchStatus = null;
+let failNextProductsRead = false;
 
 const key = path => decodeURIComponent(path.replace(/^\/+|\/+$/g, '').replace(/\.json$/, ''));
 
@@ -43,6 +45,27 @@ export async function start() {
     let body = '';
     for await (const chunk of request) body += chunk;
     const name = key(path);
+    if (request.method === 'GET' && name === 'products' && failNextProductsRead) {
+      failNextProductsRead = false;
+      response.statusCode = 500;
+      response.setHeader('content-type', 'application/json');
+      response.end(JSON.stringify({ error: 'Injected catalog read failure' }));
+      return;
+    }
+    if (request.method === 'PATCH') {
+      if (failNextPatchStatus) {
+        response.statusCode = failNextPatchStatus;
+        failNextPatchStatus = null;
+        response.setHeader('content-type', 'application/json');
+        response.end(JSON.stringify({ error: 'Injected Firebase failure' }));
+        return;
+      }
+      // The fake applies the complete multi-path update in one step.
+      for (const [childPath, value] of Object.entries(JSON.parse(body))) {
+        if (value === null) records.delete(childPath);
+        else records.set(childPath, value);
+      }
+    }
     if (request.method === 'PUT') records.set(name, JSON.parse(body));
     if (request.method === 'DELETE') records.delete(name);
     response.setHeader('content-type', 'application/json');
@@ -70,6 +93,8 @@ export async function start() {
       Firebase__SecretToken: 'test-only',
       SeedDemoProducts: 'false',
       UseLocalFileStorage: 'true',
+      Payment__Mode: 'Demo',
+      Payment__DemoDelayMs: '200',
     },
     windowsHide: true,
   });
@@ -94,7 +119,9 @@ export async function stop() {
   if (database) await new Promise(done => database.close(done));
 }
 
-export function reset() { records = new Map(); }
+export function reset() { records = new Map(); failNextPatchStatus = null; failNextProductsRead = false; }
+export function failNextPatch(status = 500) { failNextPatchStatus = status; }
+export function failNextProductRead() { failNextProductsRead = true; }
 export function count(collection) { return [...records.keys()].filter(x => x.startsWith(`${collection}/`)).length; }
 export function values(collection) { return [...records].filter(([x]) => x.startsWith(`${collection}/`)).map(([, x]) => x); }
 export function seedProduct({ id = 1, name = 'O\'Brien', price = 19.99, stock = 10 } = {}) {

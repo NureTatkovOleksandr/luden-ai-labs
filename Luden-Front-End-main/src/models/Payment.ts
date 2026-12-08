@@ -24,7 +24,7 @@ export interface CreatePaymentIntentResponse {
 export interface UpdatePaymentStatusRequest {
     paymentIntentId: string;
     paymentMethod: string;
-    action: 'confirm' | 'cancel';
+    action: 'confirm' | 'cancel' | 'decline';
 }
 
 export interface UpdatePaymentStatusResponse {

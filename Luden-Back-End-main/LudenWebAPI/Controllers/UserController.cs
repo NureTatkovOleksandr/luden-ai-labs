@@ -178,9 +178,9 @@ namespace LudenWebAPI.Controllers
                     avatarUrl
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred: {ex.Message}");
+                return StatusCode(500, "Unable to update the profile.");
             }
         }
 
@@ -206,9 +206,9 @@ namespace LudenWebAPI.Controllers
 
                 return Ok(profile);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred: {ex.Message}");
+                return StatusCode(500, "Unable to load the profile.");
             }
         }
 
@@ -273,9 +273,9 @@ namespace LudenWebAPI.Controllers
 
                 return Ok(productDtos);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, $"An error occurred: {ex.Message}");
+                return StatusCode(500, "Unable to load the library.");
             }
         }
     }

@@ -30,10 +30,9 @@ namespace LudenWebAPI.Controllers
                 var paymentIntentId = await stripeService.CreatePaymentIntentAsync(userId, billId);
                 return Ok(new { success = true, paymentIntentId });
             }
-            catch (Exception ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
+            catch (UnauthorizedAccessException) { return BadRequest(new { error = "Payment intent is unavailable." }); }
+            catch (InvalidOperationException) { return BadRequest(new { error = "The bill cannot be paid." }); }
+            catch (Exception) { return StatusCode(503, new { error = "Payment could not be prepared." }); }
         }
         [Authorize]
         [HttpPost("stripe/update-status")]
@@ -57,10 +56,9 @@ namespace LudenWebAPI.Controllers
                     paymentId = updated?.Id
                 });
             }
-            catch (Exception ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
+            catch (UnauthorizedAccessException) { return BadRequest(new { error = "Payment intent is unavailable." }); }
+            catch (InvalidOperationException) { return BadRequest(new { error = "Payment status cannot be changed." }); }
+            catch (Exception) { return StatusCode(503, new { error = "Payment status could not be saved." }); }
         }
 
         [Authorize]
@@ -73,10 +71,9 @@ namespace LudenWebAPI.Controllers
                 var paymentOrder = await stripeService.CapturePaymentAsync(paymentIntentId, userId);
                 return Ok(new { success = true, paymentId = paymentOrder.Id });
             }
-            catch (Exception ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
+            catch (UnauthorizedAccessException) { return BadRequest(new { error = "Payment intent is unavailable." }); }
+            catch (InvalidOperationException) { return BadRequest(new { error = "Payment cannot be completed." }); }
+            catch (Exception) { return StatusCode(503, new { error = "Payment could not be completed." }); }
         }
     }
 }

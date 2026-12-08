@@ -1,0 +1,215 @@
+✔ AC-01.2 valid registration creates one account (508.9233ms)
+✔ AC-01.3 duplicate email is rejected (13.6816ms)
+✔ AC-02.1 correct password signs in (22.345ms)
+✔ AC-02.3 wrong password is rejected (4.2738ms)
+✔ BR-01 public catalog lists current games (7.7949ms)
+✔ AC-05 details identify the selected product (5.6468ms)
+✔ BR-02 buyer cannot update a product (44.0657ms)
+✔ BR-02 administrator can update a product (9.4646ms)
+✔ AC-05 product name with apostrophe survives update and read (6.6942ms)
+✔ NFR invalid product price leaves old product unchanged (14.1188ms)
+✖ AC-07 empty order is rejected without persistence (36.0846ms)
+✖ AC-07 missing items are rejected (7.985ms)
+✖ AC-07 zero quantity is rejected (9.3334ms)
+✖ AC-07 unknown product is rejected without partial bill (6.6748ms)
+✖ BR-01 order belongs to token owner, not supplied userId (7.2979ms)
+✖ AC-07 client cannot create Paid order or library access (5.8676ms)
+✖ AC-07 server computes total and prices from catalog (6.7712ms)
+✔ AC-08 Pending order does not unlock purchased game (12.3076ms)
+✔ BR-01 unauthenticated user cannot list bills (3.2166ms)
+✖ BR-01 buyer cannot read another buyer bill by ID (15.2747ms)
+✖ BR-04 buyer cannot forge Paid status through PUT (25.2488ms)
+✖ BR-04 buyer cannot delete order history (17.6699ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 12
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2904.0427
+
+✖ failing tests:
+
+test at tests\lr3\api-t1.test.mjs:78:1
+✖ AC-07 empty order is rejected without persistence (36.0846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:80:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:84:1
+✖ AC-07 missing items are rejected (7.985ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:86:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:90:1
+✖ AC-07 zero quantity is rejected (9.3334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:97:1
+✖ AC-07 unknown product is rejected without partial bill (6.6748ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:100:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:105:1
+✖ BR-01 order belongs to token owner, not supplied userId (7.2979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1796730561309
+  - 1796730561306
+                ^
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:111:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1796730561309,
+    expected: 1796730561306,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:114:1
+✖ AC-07 client cannot create Paid order or library access (5.8676ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Paid' !== 'Pending'
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Paid',
+    expected: 'Pending',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:123:1
+✖ AC-07 server computes total and prices from catalog (6.7712ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.01 !== 39.98
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:128:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.01,
+    expected: 39.98,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:144:1
+✖ BR-01 buyer cannot read another buyer bill by ID (15.2747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:150:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:153:1
+✖ BR-04 buyer cannot forge Paid status through PUT (25.2488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  204 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:158:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 204,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lr3\api-t1.test.mjs:162:1
+✖ BR-04 buyer cannot delete order history (17.6699ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  204 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/tests/lr3/api-t1.test.mjs:167:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 204,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,47 @@
+{
+  "source": "reports/lr3/coverage-t1.cobertura.xml",
+  "assemblies": [
+    "LudenWebAPI",
+    "Application",
+    "Infrastructure",
+    "Entities"
+  ],
+  "totals": {
+    "linesCovered": 751,
+    "linesValid": 3077,
+    "branchesCovered": 214,
+    "branchesValid": 824
+  },
+  "linePercent": 24.41,
+  "branchPercent": 25.97,
+  "packages": [
+    {
+      "name": "LudenWebAPI",
+      "linesCovered": 293,
+      "linesValid": 949,
+      "branchesCovered": 85,
+      "branchesValid": 280
+    },
+    {
+      "name": "Entities",
+      "linesCovered": 5,
+      "linesValid": 14,
+      "branchesCovered": 0,
+      "branchesValid": 0
+    },
+    {
+      "name": "Application",
+      "linesCovered": 269,
+      "linesValid": 886,
+      "branchesCovered": 72,
+      "branchesValid": 266
+    },
+    {
+      "name": "Infrastructure",
+      "linesCovered": 184,
+      "linesValid": 1228,
+      "branchesCovered": 57,
+      "branchesValid": 278
+    }
+  ]
+}

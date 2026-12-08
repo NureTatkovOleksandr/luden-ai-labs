@@ -1,0 +1,14 @@
+diff --git a/luden-ai-labs/Luden-Back-End-main/LudenWebAPI/Controllers/ProductController.cs b/experiments/lr3-final/M1/Luden-Back-End-main/LudenWebAPI/Controllers/ProductController.cs
+index beadda6..df71552 100644
+--- a/luden-ai-labs/Luden-Back-End-main/LudenWebAPI/Controllers/ProductController.cs
++++ b/experiments/lr3-final/M1/Luden-Back-End-main/LudenWebAPI/Controllers/ProductController.cs
+@@ -114,8 +114,7 @@ namespace LudenWebAPI.Controllers
+             }
+ 
+             User user = await userService.GetByIdAsync(tokenService.GetUserIdFromToken(Request.Headers["Authorization"].ToString().Replace("Bearer ", "")));
+-            if (user.Role != Entities.Enums.UserRole.Admin)
+-                return Forbid();
++            // LR3 M1: deliberately allow a buyer to update a product.
+ 
+             try
+             {

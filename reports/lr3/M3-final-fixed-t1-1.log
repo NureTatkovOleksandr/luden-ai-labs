@@ -1,0 +1,41 @@
+✔ AC-01.2 valid registration creates one account (498.4501ms)
+✔ AC-01.3 duplicate email is rejected (12.8352ms)
+✔ AC-02.1 correct password signs in (23.3498ms)
+✔ AC-02.3 wrong password is rejected (4.9218ms)
+✔ BR-01 public catalog lists current games (5.5036ms)
+✔ AC-05 details identify the selected product (4.9507ms)
+✔ BR-02 buyer cannot update a product (41.1576ms)
+✔ BR-02 administrator can update a product (10.7463ms)
+✔ AC-05 product name with apostrophe survives update and read (7.6507ms)
+✔ NFR invalid product price leaves old product unchanged (12.608ms)
+✔ AC-07 empty order is rejected without persistence (14.5188ms)
+✔ AC-07 missing items are rejected (7.0184ms)
+✔ AC-07 zero quantity is rejected (10.3248ms)
+✔ AC-07 unknown product is rejected without partial bill (6.3278ms)
+✔ BR-01 order belongs to token owner, not supplied userId (22.5628ms)
+✔ AC-07 client cannot create Paid order or library access (11.7439ms)
+✔ AC-07 server computes total and prices from catalog (6.3471ms)
+✔ AC-08 Pending order does not unlock purchased game (7.0972ms)
+✔ AC-08 Paid order unlocks the purchased game for its owner (12.0838ms)
+✔ AC-08 Completed order unlocks the purchased game for its owner (8.0564ms)
+✔ AC-08 paid game remains absent from another buyer library (9.5215ms)
+✔ BR-01 unauthenticated user cannot list bills (2.7454ms)
+✔ BR-01 buyer cannot read another buyer bill by ID (12.3807ms)
+✔ BR-04 buyer cannot forge Paid status through PUT (9.6688ms)
+✔ BR-04 buyer cannot delete order history (6.3733ms)
+✔ BR-01 buyer cannot list all user accounts (3.8696ms)
+✔ BR-01 buyer cannot read another user by ID (9.5099ms)
+✔ BR-01 buyer cannot read another full profile (8.3278ms)
+✔ BR-01 buyer cannot delete another account (5.5699ms)
+✔ BR-02 buyer cannot delete product file (5.3804ms)
+✔ BR-01 another buyer cannot read avatar metadata (12.6997ms)
+✔ BR-01 another buyer cannot delete avatar (11.2741ms)
+✔ BR-01 public product metadata does not disclose avatar metadata (6.8147ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2933.5816

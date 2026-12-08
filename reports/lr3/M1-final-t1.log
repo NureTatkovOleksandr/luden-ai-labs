@@ -1,0 +1,61 @@
+✔ AC-01.2 valid registration creates one account (492.4294ms)
+✔ AC-01.3 duplicate email is rejected (12.8239ms)
+✔ AC-02.1 correct password signs in (23.6297ms)
+✔ AC-02.3 wrong password is rejected (4.6496ms)
+✔ BR-01 public catalog lists current games (5.2119ms)
+✔ AC-05 details identify the selected product (4.8221ms)
+✖ BR-02 buyer cannot update a product (46.2017ms)
+✔ BR-02 administrator can update a product (9.665ms)
+✔ AC-05 product name with apostrophe survives update and read (6.5665ms)
+✔ NFR invalid product price leaves old product unchanged (11.1034ms)
+✔ AC-07 empty order is rejected without persistence (14.9906ms)
+✔ AC-07 missing items are rejected (4.8545ms)
+✔ AC-07 zero quantity is rejected (12.2037ms)
+✔ AC-07 unknown product is rejected without partial bill (6.2978ms)
+✔ BR-01 order belongs to token owner, not supplied userId (22.1075ms)
+✔ AC-07 client cannot create Paid order or library access (11.5975ms)
+✔ AC-07 server computes total and prices from catalog (5.3394ms)
+✔ AC-08 Pending order does not unlock purchased game (7.7883ms)
+✔ AC-08 Paid order unlocks the purchased game for its owner (11.5157ms)
+✔ AC-08 Completed order unlocks the purchased game for its owner (7.8261ms)
+✔ AC-08 paid game remains absent from another buyer library (8.8209ms)
+✔ BR-01 unauthenticated user cannot list bills (2.76ms)
+✔ BR-01 buyer cannot read another buyer bill by ID (13.0462ms)
+✔ BR-04 buyer cannot forge Paid status through PUT (8.6636ms)
+✔ BR-04 buyer cannot delete order history (6.5254ms)
+✔ BR-01 buyer cannot list all user accounts (3.3563ms)
+✔ BR-01 buyer cannot read another user by ID (7.4784ms)
+✔ BR-01 buyer cannot read another full profile (7.5014ms)
+✔ BR-01 buyer cannot delete another account (5.5579ms)
+✔ BR-02 buyer cannot delete product file (3.8861ms)
+✔ BR-01 another buyer cannot read avatar metadata (18.3238ms)
+✔ BR-01 another buyer cannot delete avatar (9.5878ms)
+✔ BR-01 public product metadata does not disclose avatar metadata (5.9627ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2954.5247
+
+✖ failing tests:
+
+test at luden-ai-labs\tests\lr3\api-t1.test.mjs:48:1
+✖ BR-02 buyer cannot update a product (46.2017ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Data/Khnure/shupi/luden-ai-labs/tests/lr3/api-t1.test.mjs:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

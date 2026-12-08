@@ -1,0 +1,16 @@
+diff --git a/luden-ai-labs/Luden-Back-End-main/Application/Services/BillService.cs b/experiments/lr3-final/M2/Luden-Back-End-main/Application/Services/BillService.cs
+index 3a8b5d5..0a2c457 100644
+--- a/luden-ai-labs/Luden-Back-End-main/Application/Services/BillService.cs
++++ b/experiments/lr3-final/M2/Luden-Back-End-main/Application/Services/BillService.cs
+@@ -37,7 +37,11 @@ namespace Application.Services
+             {
+                 var product = await productRepository.GetByIdAsync(item.ProductId);
+                 if (product == null)
++                {
++                    // LR3 M2: deliberately persist a partial bill before rejecting an invalid item.
++                    await repository.AddAsync(new Bill { UserId = userId, TotalAmount = 0, Status = BillStatus.Pending, Currency = "EUR", CreatedAt = DateTime.UtcNow });
+                     throw new InvalidOperationException($"Product with ID '{item.ProductId}' does not exist.");
++                }
+                 if (product.Price <= 0 || product.Stock < item.Quantity)
+                     throw new InvalidOperationException($"Product with ID '{item.ProductId}' is unavailable.");
+                 resolved.Add((product, item.Quantity));

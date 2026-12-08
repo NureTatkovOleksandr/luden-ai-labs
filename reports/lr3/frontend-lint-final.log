@@ -1,0 +1,74 @@
+
+> luden-frong@0.0.0 lint
+> eslint .
+
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\app\providers\LanguageProvider.tsx
+  1:1  error  This rule can't verify that `export *` only exports components  react-refresh/only-export-components
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\app\providers\ThemeProvider.tsx
+  21:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\app\providers\index.tsx
+  28:1  error  This rule can't verify that `export *` only exports components  react-refresh/only-export-components
+  29:1  error  This rule can't verify that `export *` only exports components  react-refresh/only-export-components
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\components\ProductModal\index.tsx
+  62:8  warning  React Hook useEffect has a missing dependency: 'availableCategories'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\context\LanguageContext.tsx
+  12:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\context\ThemeContext.tsx
+  41:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\hooks\useTranslation.ts
+  24:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\pages\EditProfilePage\index.tsx
+  61:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\pages\LoginPage\index.tsx
+   54:39   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   75:25   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   94:65   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  104:30   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  111:87   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  120:106  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\pages\ProfilePage\index.tsx
+  188:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  189:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\pages\RegistrationPage\index.tsx
+   51:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   82:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  112:87  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  122:70  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:78  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\pages\StorePage\index.tsx
+  132:23  error  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+  133:17  error  'headers' is never reassigned. Use 'const' instead  prefer-const
+  139:35  error  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\services\BaseService.ts
+  14:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  24:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\shared\api\rtkBaseQuery.ts
+  122:21  error  '_' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  176:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\shared\lib\i18n\index.ts
+  18:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Data\Khnure\shupi\luden-ai-labs\Luden-Front-End-main\src\shared\lib\use-translation.ts
+  24:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  24:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 34 problems (33 errors, 1 warning)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

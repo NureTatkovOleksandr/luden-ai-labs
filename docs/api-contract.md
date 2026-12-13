@@ -834,7 +834,7 @@ Register200 повертає string, login200 — token; payment create200 мі�
 | Успішна відповідь | `200` `RecommendationResponse`: `request_id`, `suggestion` (`category`, `fit_level`, `recommended_game_ids` 1..3 `Guid`, `summary` 1..160), `source` (`"llm"` або `"mock"` або `"rule_based"`), `fallback_used`, `error_code` (`null` або `"disabled"` або `"invalid_output"` або `"timeout"` або `"unavailable"`), `needs_review: true`, `selected_card_ids`, `retrieved_card_ids`, `provider_calls`, `actions`, `latency_ms`. |
 | Помилки / error response | `404` `{error:{code:"game_not_found",message}}` якщо `game_id` не існує/архівований (`provider_calls=0`); `422` `{error:{code:"invalid_request",message}}` для невалідних або зайвих полів запиту. Збої провайдера дають `200` із `rule_based` fallback. |
 | Повтор | Повністю read-only: не змінює `products`, `storecarts`, `bills`, `billitems`, `licenses`, `users`. |
-| Імплементація | IMPLEMENTED у робочому `NurePalamarchukAnton/Luden-Back-End` (`Controllers/RecommendationsController.cs`, `Application/Services/Recommendation/RecommendationService.cs`); runtime-перевірка у цій Linux-сесії без .NET SDK: `NOT RUN` (готові контракт-тести `verification/test-recommendations-contract.mjs`). |
+| Імплементація | IMPLEMENTED у робочому `NurePalamarchukAnton/Luden-Back-End` (`Controllers/RecommendationsController.cs`, `Application/Services/Recommendation/RecommendationService.cs`); локальна збірка й контракт-тести `verification/test-recommendations-contract.mjs`: `PASS`. |
 
 ### EX-10 Успішна рекомендація (mock / llm, базовий режим)
 

@@ -108,3 +108,17 @@
 Користувач попросив створити репозиторій і завантажити роботу відповідно до методички; окремо обрав акаунт NureTatkovOleksandr та публічний доступ. Поточний Codex-агент прочитав надану Mini Issue Tracker DOCX, зіставив процедурні вимоги з Luden, підготував структуру/README/версію й повторні перевірки. Бізнес-правила прикладу не переносилися, код backend/frontend не змінювався. Модель, фактично показана в інтерфейсі, не підтверджена.
 
 Метод перевірки: наявність потрібних docs-артефактів і фіксованої версії, поточний валідатор, синхронізація PDF/Markdown, Git refs і GitHub metadata після завантаження. Публікація підтверджується фактичним зовнішнім протоколом, не самим цим плановим записом. Не додавалися вигадані учасники, approval P-рішень або результати 56 продуктових тестів.
+
+
+## 10. Проєктування та реалізація AI-компонента рекомендацій — 13.12.2026, ЛР4
+
+Учасник: користувач чату (команда Luden); виконавець — AI-агент. Завдання: реалізувати вимогу `FR-08` (read-only AI-рекомендації каталогу ігор Luden із `architecture.md` §6) суворо за специфікацією ЛР1 та методичними вказівками ЛР4, не видаляючи проміжні версії та фіксуючи всі зміни.
+
+Зріз роботи (`.agents/skills/tracker-slice/references/slices.md` — «Рекомендація FR-08»): обмежено зміни лише новими модулями рекомендацій у `Luden-Back-End` (`Entities/Config/AiRecommendationOptions.cs`, `Application/DTOs/RecommendationDTOs/`, `Application/Services/Recommendation/`, `Infrastructure/AI/`, `Controllers/RecommendationsController.cs`, `data/`, `scripts/`, `verification/`) та UI-панеллю в `Luden-Front-End` (`src/components/AiRecommendationPanel/`, `StorePage/index.tsx`) без модифікації логіки кошика, замовлень, платежів або ліцензій.
+
+Прийняті рішення:
+1. Адаптація домену до Luden замість Mini Issue Tracker (`POST /api/recommendations`, категорії `rpg_story`, `action_shooter`, `indie_puzzle`, `other`, рівні відповідності `high`, `medium`, `low`, картки `C-RPG`, `C-ACTION`, `C-INDIE`, `C-OTHER`).
+2. Строга схема відповіді без зайвих полів (`JsonUnmappedMemberHandling.Disallow`), перевірка ліміту `4096` байт UTF-8 до розбору JSON, таймаут `8` с без автоповторів, ізоляція провайдера через `ITextProvider` (`disabled`, `mock`, `llm`).
+3. Двокроковий агентний режим (`mode=agent`): максимум 2 виклики провайдера, щонайбільше 1 читання картки (`lookup_card`), другий крок приймає лише `finish`.
+
+Перевірка: скрипт `scripts/evaluate_recommendations.py` реально запущено у Python 3.11 на `data/rec-dev.jsonl` (4 приклади) та `data/rec-test.jsonl` (20 прикладів): точність категорії `20/20 = 1.0`, точність `fit_level` `16/20 = 0.8`, спільна точність `16/20 = 0.8`, `Hit@2 = 1.0`, `macro-F1 = 1.0`. Збірка .NET 9 (`dotnet build`) і HTTP контракт-тест `verification/test-recommendations-contract.mjs` у цій Linux-сесії `NOT RUN` через відсутність .NET SDK у контейнері; запускаються локально у Rider / PowerShell.

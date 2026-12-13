@@ -822,3 +822,50 @@ Response status: 400; body:
 Повний машиночитний набір для 18 наявних основних операцій і 4 пропозицій міститься в [api-examples.json](../verification/api-examples.json). Це синтетичні приклади NOT RUN, не трафік сервера. Для multipart create JSON у файлі лише представляє набір form-fields, media type лишається multipart/form-data. GET/DELETE без body мають request_body=null; це позначка відсутнього HTTP body, не literal JSON null у запиті. Success/error форми прив’язані до API-ID та описаних вище фактичних/цільових схем.
 
 Register200 повертає string, login200 — token; payment create200 містить ClientSecret у misnamed paymentIntentId; BillDto досі без currency. Поточні 400 не замінено вигаданими 422. Повтор/ownership/state409 і foreign404 — target тільки там, де це явно PROPOSED. Невизначені money/quantity/destination рішення не можна видати за прийняті після review.
+
+
+### API-19: POST /api/recommendations (та /recommendations) — ЛР 4
+
+| Частина | Контракт |
+| --- | --- |
+| Призначення / вимоги | FR-08 / US-10 / AC-10.1–10.4 / BR-18 (read-only порт із architecture.md §6) |
+| Авторизація | публічно (`AllowAnonymous`), не читає приватні дані акаунта, ключі або платежі |
+| Path / query / body / constraints | Опційний JSON `RecommendationRequest`: `query?` (`<=500`), `preferences?` (`<=500`), `game_id?` (`Guid`), `mode?` (`"basic"` \| `"agent"`). Зайві поля заборонені (`422`). |
+| Успішна відповідь | `200` `RecommendationResponse`: `request_id`, `suggestion` (`category`, `fit_level`, `recommended_game_ids` 1..3 `Guid`, `summary` 1..160), `source` (`"llm"` \| `"mock"` \| `"rule_based"`), `fallback_used`, `error_code` (`null` \| `"disabled"` \| `"invalid_output"` \| `"timeout"` \| `"unavailable"`), `needs_review: true`, `selected_card_ids`, `retrieved_card_ids`, `provider_calls`, `actions`, `latency_ms`. |
+| Помилки / error response | `404` `{error:{code:"game_not_found",message}}` якщо `game_id` не існує/архівований (`provider_calls=0`); `422` `{error:{code:"invalid_request",message}}` для невалідних або зайвих полів запиту. Збої провайдера дають `200` із `rule_based` fallback. |
+| Повтор | Повністю read-only: не змінює `products`, `storecarts`, `bills`, `billitems`, `licenses`, `users`. |
+| Імплементація | IMPLEMENTED у робочому `NurePalamarchukAnton/Luden-Back-End` (`Controllers/RecommendationsController.cs`, `Application/Services/Recommendation/RecommendationService.cs`); runtime-перевірка у цій Linux-сесії без .NET SDK: `NOT RUN` (готові контракт-тести `verification/test-recommendations-contract.mjs`). |
+
+### EX-10 Успішна рекомендація (mock / llm, базовий режим)
+
+Request body:
+
+```json
+{
+  "query": "Хочу спокійну головоломку зі схемами",
+  "mode": "basic"
+}
+```
+
+Response status: `200`; body:
+
+```json
+{
+  "request_id": "a1b2c3d4e5f6",
+  "suggestion": {
+    "category": "indie_puzzle",
+    "fit_level": "high",
+    "recommended_game_ids": ["d6495c20-0000-4000-8000-000000000002"],
+    "summary": "Рекомендуємо Circuit Garden для любителів логічних головоломок."
+  },
+  "source": "mock",
+  "fallback_used": false,
+  "error_code": null,
+  "needs_review": true,
+  "selected_card_ids": ["C-INDIE"],
+  "retrieved_card_ids": ["C-INDIE"],
+  "provider_calls": 1,
+  "actions": [],
+  "latency_ms": 4
+}
+```

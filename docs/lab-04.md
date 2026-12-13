@@ -14,7 +14,7 @@
 
 ## 2. Результати базового експерименту (offline `rule_based` + `CategoryCardStore`)
 
-Запуск виконано скриптом `scripts/evaluate_recommendations.py` у Python 3.11 на 4 налаштувальних прикладах (`data/rec-dev.jsonl`) і 20 контрольних прикладах (`data/rec-test.jsonl`, по 5 на категорію) із 4 картками правил (`data/category_cards.json`: `C-RPG`, `C-ACTION`, `C-INDIE`, `C-OTHER`).
+Запуск виконано скриптом `scripts/evaluate_recommendations.py` у Python 3.11 (та повторно підтверджено у Python 3.12.10 на Windows) на 4 налаштувальних прикладах (`data/rec-dev.jsonl`) і 20 контрольних прикладах (`data/rec-test.jsonl`, по 5 на категорію) із 4 картками правил (`data/category_cards.json`: `C-RPG`, `C-ACTION`, `C-INDIE`, `C-OTHER`).
 
 | Показник | Dev (4 приклади) | Test (20 прикладів) | Правило / примітка |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | `macro-F1` категорій | 1.0000 | 1.0000 | Середнє `2TP/(2TP+FP+FN)`, `0.0` за нульового знаменника |
 | Частка відповідей за схемою | N/A | N/A | `provider=disabled` (`provider_calls = 0`) |
 | Частка `fallback` | 1.0000 | 1.0000 | Усі відповіді сформовані `rule_based` |
-| Медіана / макс. `latency_ms` | 0.125 / 0.161 мс | 0.084 / 0.107 мс | 4 та 20 вимірів у Python |
+| Медіана / макс. `latency_ms` | 0.125 / 0.161 мс | 0.084 / 0.107 мс | 4 та 20 вимірів у Python (Windows: 0.136/1.228 і 0.050/0.066 мс) |
 
 ### Розбір 4 помилок `fit_level` на контрольному наборі
 
@@ -88,7 +88,6 @@ flowchart LR
 
 У гілці `REC-13` картка `C-INDIE` містить правило *"Обирайте indie_puzzle, якщо запит стосується головоломок, логічних задач, інді-проєктів..."*, що підтверджує вибір категорії у другому запиті.
 
-
 ## 6. Команда та розподіл ролей (5 учасників)
 
 На ЛР4 до команди приєднався **Кисельов Олександр** (разом 5 учасників: Паламарчук Антон, Татьков Олександр, Сергєєва Таісія, Панковський Тимофій, Кисельов Олександр). Відповідно до §10 методички для команди з 5 осіб розподілено 5 зон відповідальності:
@@ -100,8 +99,17 @@ flowchart LR
 
 Вихідні файли з архіву `LR4_triage_data.zip` (`data/triage-dev.jsonl`, `data/triage-test.jsonl`) збережені в `Luden-Back-End/data/` без змін згідно з методичкою, а адаптований під домен Luden набір (`data/rec-dev.jsonl`, `data/rec-test.jsonl`) використовується для оцінки рекомендацій ігор.
 
-## 7. Межі перевірки та відтворення
+## 7. Результати перевірок і відтворення
 
-- **Фактично виконано в середовищі:** `python3 scripts/evaluate_recommendations.py` (збережено `reports/lr4/baseline-results.json` і `reports/lr4/agent-comparison.json`).
-- **Не запускалось у Linux-контейнері без .NET 9 SDK (`NOT RUN`):** `dotnet build -c Release` та `node verification/test-recommendations-contract.mjs` (запускаються локально за інструкцією в `Luden-Back-End/README.md`). Реальний LLM-провайдер не викликався (`N/A` для автономного вибору моделі).
+| Перевірка | Команда | Результат | Примітка |
+| --- | --- | --- | --- |
+| Ініціалізація каталогу | `pwsh -File ./Initialize-LocalData.ps1` | PASS | Створено `.local/database/database.json` і `.local/qa-accounts.json` |
+| Збірка бекенду | `dotnet build -c Release` | PASS | 0 помилок (`LudenWebAPI.dll`, 8,4 с; 79 попереджень лише у файлах ЛР 1–3) |
+| Базові контракти | `node verification/test-store-contract.mjs` | PASS | Усі 5 сценаріїв `APP-01`–`APP-05` пройдено |
+| Контракти ЛР4 | `node verification/test-recommendations-contract.mjs` | PASS | Перевірено `disabled`, `mock`, `fallback`, `agent`, `read-only DB` |
+| Оцінювання | `py scripts/evaluate_recommendations.py` | PASS | Збережено `reports/lr4/baseline-results.json` і `agent-comparison.json` |
+| Збірка фронтенду | `npm run build` (`tsc -b && vite build`) | PASS | 209 модулів зібрано за 2,21 с без помилок |
+| Валідація специфікації | `python3 tools/validate.py` | PASS | 23/23 перевірок у `luden-ai-labs` |
+
+- **Межі перевірки:** зовнішній `llm`-провайдер не викликався (використано `disabled` та `MockLLM`, тому оцінка автономного вибору реальної моделі — `N/A`).
 - **Тег здавання:** `lab04-triage`.

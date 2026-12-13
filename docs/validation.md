@@ -14,7 +14,7 @@
 | Extensions not relabeled original AC | PASS | {"extensions": 10} |
 | Moved Markdown links | PASS | {"checked": 93, "broken": []} |
 | Pinned GitHub paths and lines | PASS | {"checked": 171, "invalid": []} |
-| Markdown and JSON syntax | PASS | {"json_blocks": 24, "errors": []} |
+| Markdown and JSON syntax | PASS | {"json_blocks": 26, "errors": []} |
 | Per-operation API examples | PASS | 18 implemented +4 proposed; synthetic NOT RUN; multipart fields are a representation, not JSON wire |
 | Actual model field coverage | PASS | {"entities": 9, "properties": 97, "missing": []} |
 | Full state matrix | PASS | {"states": 5, "cells": 25} |

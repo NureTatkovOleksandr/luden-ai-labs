@@ -95,7 +95,7 @@
       "check": "Markdown and JSON syntax",
       "status": "PASS",
       "detail": {
-        "json_blocks": 24,
+        "json_blocks": 26,
         "errors": []
       }
     },

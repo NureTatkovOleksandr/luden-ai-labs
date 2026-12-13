@@ -88,7 +88,19 @@ flowchart LR
 
 У гілці `REC-13` картка `C-INDIE` містить правило *"Обирайте indie_puzzle, якщо запит стосується головоломок, логічних задач, інді-проєктів..."*, що підтверджує вибір категорії у другому запиті.
 
-## 6. Межі перевірки та відтворення
+
+## 6. Команда та розподіл ролей (5 учасників)
+
+На ЛР4 до команди приєднався **Кисельов Олександр** (разом 5 учасників: Паламарчук Антон, Татьков Олександр, Сергєєва Таісія, Панковський Тимофій, Кисельов Олександр). Відповідно до §10 методички для команди з 5 осіб розподілено 5 зон відповідальності:
+1. **Контракт і API** (`FR-08`, `api-contract.md`, `RecommendationsController`)
+2. **Класифікатор і пошук карток** (`RuleBasedRecommender`, `CategoryCardStore`, `data/category_cards.json`)
+3. **Провайдер і агент** (`ITextProvider`, `MockLlmProvider`, `HttpLlmProvider`, `RunAgentAsync`)
+4. **Тести й безпека** (`RecommendationValidator`, `verification/test-recommendations-contract.mjs`, `A1–A4`)
+5. **Оцінювання та звітність** (`scripts/evaluate_recommendations.py`, `reports/lr4/`, `docs/lab-04.md`)
+
+Вихідні файли з архіву `LR4_triage_data.zip` (`data/triage-dev.jsonl`, `data/triage-test.jsonl`) збережені в `Luden-Back-End/data/` без змін згідно з методичкою, а адаптований під домен Luden набір (`data/rec-dev.jsonl`, `data/rec-test.jsonl`) використовується для оцінки рекомендацій ігор.
+
+## 7. Межі перевірки та відтворення
 
 - **Фактично виконано в середовищі:** `python3 scripts/evaluate_recommendations.py` (збережено `reports/lr4/baseline-results.json` і `reports/lr4/agent-comparison.json`).
 - **Не запускалось у Linux-контейнері без .NET 9 SDK (`NOT RUN`):** `dotnet build -c Release` та `node verification/test-recommendations-contract.mjs` (запускаються локально за інструкцією в `Luden-Back-End/README.md`). Реальний LLM-провайдер не викликався (`N/A` для автономного вибору моделі).
